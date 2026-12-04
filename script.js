@@ -1,233 +1,217 @@
 /* ==========================================================================
-   ELA FESTIVAL & COUNCIL — NEO-BRUTALIST TAB ENGINE & INTERACTION SYSTEM
+   ELA STUDENT COUNCIL — LIVING SCRAPBOOK MOTION & PHYSICS ENGINE
    ========================================================================== */
 
-// 1. Procedural Arcade Sound Engine (Native Web Audio API)
-class ArcadeAudio {
+// 1. Procedural Paper & Stamp Audio Synthesizer (Zero External MP3s)
+class ScrapbookAudio {
   constructor() {
     this.ctx = null;
   }
 
   init() {
     if (!this.ctx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) this.ctx = new AudioContextClass();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
     }
     if (this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume();
     }
   }
 
-  // Punchy arcade button snap (*POP*)
-  playArcadeClick() {
+  // Soft paper rustle / pin tap
+  playPaperRustle() {
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
-
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(440, now);
-    osc.frequency.exponentialRampToValueAtTime(110, now + 0.04);
-
-    gain.gain.setValueAtTime(0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.04);
-  }
-
-  // Heavy tactile paper stamp (for Ticket Pass)
-  playTicketStamp() {
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(220, now);
-    osc.frequency.exponentialRampToValueAtTime(50, now + 0.08);
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(90, now + 0.05);
 
-    gain.gain.setValueAtTime(0.35, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
 
     osc.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.08);
+    osc.stop(now + 0.05);
+  }
+
+  // Heavy rubber stamp impact (*THUD*)
+  playStampThud() {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140, now);
+    osc.frequency.exponentialRampToValueAtTime(45, now + 0.09);
+
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
   }
 }
 
-const audio = new ArcadeAudio();
+const sfx = new ScrapbookAudio();
 
 // 2. Main Controller
 document.addEventListener('DOMContentLoaded', () => {
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabViews = document.querySelectorAll('.tab-view');
-  const jumpBtns = document.querySelectorAll('[data-jump]');
-  const brandLink = document.getElementById('brandLink');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Master Tab Swapping Function (Zero Downward Scrolling)
-  function switchTab(targetTabId) {
-    audio.init();
-    audio.playArcadeClick();
+  // --------------------------------------------------------------------------
+  // A. 3D Perspective Tilt on Member ID Cards
+  // --------------------------------------------------------------------------
+  const idCards = document.querySelectorAll('.id-card');
 
-    // 1. Update Tab Buttons
-    tabBtns.forEach(btn => {
-      const isActive = btn.getAttribute('data-tab') === targetTabId;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
+  if (!prefersReducedMotion) {
+    idCards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
 
-    // 2. Swap Views (Only active view is visible)
-    tabViews.forEach(view => {
-      const isActive = view.getAttribute('data-view') === targetTabId;
-      view.classList.toggle('active', isActive);
-    });
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
 
-    // 3. Keep page locked at top (Prevent any scroll jumping)
-    window.scrollTo({ top: 0, behavior: 'instant' });
+        // Calculate tilt angles (max +/- 10 degrees)
+        const rotateX = ((y - centerY) / centerY) * -10;
+        const rotateY = ((x - centerX) / centerX) * 10;
 
-    // 4. Clean URL Hash Sync without page reload
-    if (history.pushState) {
-      history.pushState(null, null, `#${targetTabId}`);
-    } else {
-      window.location.hash = targetTabId;
-    }
-  }
+        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
 
-  // Click on Top Navigation Tabs
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetTab = btn.getAttribute('data-tab');
-      if (targetTab) switchTab(targetTab);
-    });
-  });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
 
-  // Click on In-Tile "Jump" Buttons (e.g., "MEET TEAM →", "VIEW TIMELINE →")
-  jumpBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetTab = btn.getAttribute('data-jump');
-      if (targetTab) switchTab(targetTab);
-    });
-  });
-
-  // Click Brand Badge to return to Overview
-  if (brandLink) {
-    brandLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchTab('overview');
+      card.addEventListener('pointerdown', () => {
+        sfx.init();
+        sfx.playPaperRustle();
+      });
     });
   }
 
-  // Check URL Hash on initial page load (e.g. yoursite.com/#council)
-  const initialHash = window.location.hash.replace('#', '').toLowerCase();
-  const validTabs = ['overview', 'council', 'festival', 'arenas', 'dispatch'];
-  if (initialHash && validTabs.includes(initialHash)) {
-    switchTab(initialHash);
-  }
+  // --------------------------------------------------------------------------
+  // B. Tactile Draggable Pinned Event Notes (Spring Physics)
+  // --------------------------------------------------------------------------
+  const pinnedNotes = document.querySelectorAll('.pinned-note');
 
-  // Handle browser Forward / Back buttons
-  window.addEventListener('popstate', () => {
-    const currentHash = window.location.hash.replace('#', '').toLowerCase();
-    if (currentHash && validTabs.includes(currentHash)) {
-      switchTab(currentHash);
-    } else {
-      switchTab('overview');
-    }
-  });
+  pinnedNotes.forEach((note) => {
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let currentX = 0;
+    let currentY = 0;
 
-  // 3. VIP Admit Ticket Modal Controller
-  const ticketModal = document.getElementById('ticketModal');
-  const btnHeroClaim = document.getElementById('btnHeroClaim');
-  const btnFestClaim = document.getElementById('btnFestClaim');
-  const btnCloseTicket = document.getElementById('btnCloseTicket');
+    const onPointerDown = (e) => {
+      // Don't drag if clicking a link or button inside note
+      if (e.target.closest('a, button, input')) return;
 
-  function openTicketModal() {
-    audio.init();
-    audio.playTicketStamp();
-    if (ticketModal) {
-      ticketModal.classList.add('active');
-      ticketModal.setAttribute('aria-hidden', 'false');
-    }
-  }
+      sfx.init();
+      sfx.playPaperRustle();
 
-  function closeTicketModal() {
-    audio.init();
-    audio.playArcadeClick();
-    if (ticketModal) {
-      ticketModal.classList.remove('active');
-      ticketModal.setAttribute('aria-hidden', 'true');
-    }
-  }
+      isDragging = true;
+      startX = e.clientX - currentX;
+      startY = e.clientY - currentY;
 
-  if (btnHeroClaim) btnHeroClaim.addEventListener('click', openTicketModal);
-  if (btnFestClaim) btnFestClaim.addEventListener('click', openTicketModal);
-  if (btnCloseTicket) btnCloseTicket.addEventListener('click', closeTicketModal);
+      note.style.cursor = 'grabbing';
+      note.style.zIndex = '50';
+      note.style.transition = 'none';
+      note.setPointerCapture(e.pointerId);
+    };
 
-  // Close modal when clicking dark overlay background
-  if (ticketModal) {
-    ticketModal.addEventListener('click', (e) => {
-      if (e.target === ticketModal) {
-        closeTicketModal();
+    const onPointerMove = (e) => {
+      if (!isDragging) return;
+      currentX = e.clientX - startX;
+      currentY = e.clientY - startY;
+
+      // Subtle drag tilt
+      const dragRotation = Math.max(-8, Math.min(8, currentX * 0.08));
+      note.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${dragRotation}deg) scale(1.04)`;
+    };
+
+    const onPointerUp = (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+
+      note.style.cursor = '';
+      note.style.zIndex = '';
+      // Smooth spring return to original pin spot
+      note.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+      note.style.transform = '';
+
+      currentX = 0;
+      currentY = 0;
+
+      if (note.hasPointerCapture(e.pointerId)) {
+        note.releasePointerCapture(e.pointerId);
       }
-    });
-  }
+    };
 
-  // Close modal on Escape key
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && ticketModal && ticketModal.classList.contains('active')) {
-      closeTicketModal();
-    }
+    note.addEventListener('pointerdown', onPointerDown);
+    note.addEventListener('pointermove', onPointerMove);
+    note.addEventListener('pointerup', onPointerUp);
+    note.addEventListener('pointercancel', onPointerUp);
   });
 
-  // 4. Crew Application Action Button
-  const btnJoinCrew = document.getElementById('btnJoinCrew');
-  if (btnJoinCrew) {
-    btnJoinCrew.addEventListener('click', () => {
-      audio.init();
-      audio.playArcadeClick();
-      alert('ELA Executive Crew Applications: Portal opens Friday at 10:00 AM. Prepare your student portfolio!');
+  // --------------------------------------------------------------------------
+  // C. Interactive "Drop an Idea" Box (Bouncing Paper Drop)
+  // --------------------------------------------------------------------------
+  const ideaForm = document.getElementById('ideaForm');
+  const ideaReceipt = document.getElementById('ideaReceipt');
+  const studentIdeaText = document.getElementById('studentIdeaText');
+
+  if (ideaForm && ideaReceipt) {
+    ideaForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sfx.init();
+      sfx.playStampThud();
+
+      // Show drop receipt with animation
+      ideaReceipt.classList.remove('show');
+      void ideaReceipt.offsetWidth; // Force CSS reflow to restart animation
+      ideaReceipt.classList.add('show');
+
+      // Clear input
+      if (studentIdeaText) studentIdeaText.value = '';
+
+      // Scroll receipt into view smoothly if on small screen
+      ideaReceipt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
 
-  // 5. Live Festival Countdown Ticker
-  const cntDays = document.getElementById('cntDays');
-  const cntHours = document.getElementById('cntHours');
-  const cntMins = document.getElementById('cntMins');
-
-  let days = 24;
-  let hours = 14;
-  let mins = 32;
-
-  function tickCountdown() {
-    mins--;
-    if (mins < 0) {
-      mins = 59;
-      hours--;
-      if (hours < 0) {
-        hours = 23;
-        days--;
-      }
-    }
-    if (cntDays) cntDays.textContent = String(days).padStart(2, '0');
-    if (cntHours) cntHours.textContent = String(hours).padStart(2, '0');
-    if (cntMins) cntMins.textContent = String(mins).padStart(2, '0');
+  // --------------------------------------------------------------------------
+  // D. Stamped Official Seal Rotation Animation
+  // --------------------------------------------------------------------------
+  const rubberStamp = document.querySelector('.rubber-stamp');
+  if (rubberStamp) {
+    rubberStamp.addEventListener('pointerdown', () => {
+      sfx.init();
+      sfx.playStampThud();
+      rubberStamp.style.transform = 'scale(0.92) rotate(-8deg)';
+      setTimeout(() => {
+        rubberStamp.style.transform = '';
+      }, 200);
+    });
   }
 
-  // Tick every 60 seconds (pauses when browser tab is hidden to save battery)
-  let tickerInterval = setInterval(tickCountdown, 60000);
-
+  // --------------------------------------------------------------------------
+  // E. Tab Visibility & Battery Preservation
+  // --------------------------------------------------------------------------
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      clearInterval(tickerInterval);
+      // Pause any intensive loops if page is in background
+      document.body.classList.add('tab-paused');
     } else {
-      tickerInterval = setInterval(tickCountdown, 60000);
+      document.body.classList.remove('tab-paused');
     }
   });
 });
