@@ -1,79 +1,31 @@
 /* ==========================================================================
-   ELA FESTIVAL ROAD — TACTILE HARDWARE & DYNAMIC CHROMATIC ENGINE
+   ELA FESTIVAL & COUNCIL — NEO-BRUTALISM + BENTO GRID DESIGN SYSTEM
    ========================================================================== */
 
 :root {
-  /* Dynamic Palette Tokens (Gates: Warm Bone & Sunset Orange) */
-  --bg-current: #ECEBE6;
-  --surface-current: #F7F6F2;
-  --surface-card: #FFFFFF;
-  --text-main: #1D1E22;
-  --text-muted: #6C6F7B;
-  --accent-glow: #FF4A22;
-  --border-line: rgba(0, 0, 0, 0.08);
-  --well-bg: #E1E0DA;
-  --shadow-diffuse: rgba(22, 23, 26, 0.12);
+  /* Color Tokens */
+  --bg-canvas: #FAF7F0;
+  --ink-black: #000000;
+  --pure-white: #FFFFFF;
+  
+  --color-yellow: #FFE500;
+  --color-lime: #B6F000;
+  --color-coral: #FF5A36;
+  --color-lavender: #D8B4FE;
+  --color-cyan: #5EEAD4;
+  --color-cream: #FFFDF9;
+
+  /* Neo-Brutalist Hard Shadows */
+  --border-thick: 3px solid #000000;
+  --border-medium: 2.5px solid #000000;
+  --shadow-hard: 5px 5px 0px #000000;
+  --shadow-hard-hover: 7px 7px 0px #000000;
+  --shadow-hard-active: 2px 2px 0px #000000;
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
   --font-mono: 'Space Mono', monospace;
-}
-
-/* ==========================================================================
-   4-STAGE CHROMATIC SHIFTING DEFINITIONS
-   ========================================================================== */
-
-/* Stop 1: Festival Gates & Main Stage (Warm Daylight into Sunset) */
-body[data-mood="gates"] {
-  --bg-current: #ECEBE6;
-  --surface-current: #F7F6F2;
-  --surface-card: #FFFFFF;
-  --text-main: #18191D;
-  --text-muted: #6B6E79;
-  --accent-glow: #FF4A22;
-  --border-line: rgba(0, 0, 0, 0.08);
-  --well-bg: #E0DFD8;
-  --shadow-diffuse: rgba(0, 0, 0, 0.12);
-}
-
-/* Stop 2: Cultural Competitions (Twilight Indigo & Electric Neon) */
-body[data-mood="competitions"] {
-  --bg-current: #10111A;
-  --surface-current: #171826;
-  --surface-card: #1E2033;
-  --text-main: #F4F5FB;
-  --text-muted: #8E92AA;
-  --accent-glow: #A3E635;
-  --border-line: rgba(255, 255, 255, 0.09);
-  --well-bg: #121320;
-  --shadow-diffuse: rgba(0, 0, 0, 0.6);
-}
-
-/* Stop 3: Media Wing & Darkroom (Warm Tungsten Amber & Deep Charcoal) */
-body[data-mood="media"] {
-  --bg-current: #1A1816;
-  --surface-current: #24211D;
-  --surface-card: #2E2A25;
-  --text-main: #FAF5EE;
-  --text-muted: #A39B8F;
-  --accent-glow: #FFB74D;
-  --border-line: rgba(255, 255, 255, 0.08);
-  --well-bg: #151311;
-  --shadow-diffuse: rgba(0, 0, 0, 0.65);
-}
-
-/* Stop 4: Council Command (Midnight Obsidian & Mint Cyan) */
-body[data-mood="command"] {
-  --bg-current: #0D0F12;
-  --surface-current: #14171D;
-  --surface-card: #1B2028;
-  --text-main: #EBF8F5;
-  --text-muted: #7E8896;
-  --accent-glow: #00F5D4;
-  --border-line: rgba(0, 245, 212, 0.18);
-  --well-bg: #0A0C0E;
-  --shadow-diffuse: rgba(0, 0, 0, 0.7);
 }
 
 /* Universal Reset */
@@ -84,926 +36,964 @@ body[data-mood="command"] {
   -webkit-font-smoothing: antialiased;
 }
 
-html, body {
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-current);
-  color: var(--text-main);
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-black);
   font-family: var(--font-sans);
-  overflow: hidden;
-  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ==========================================================================
-   1. SOLITARY PULL-CORD RIG (ZERO CEILING CLUTTER)
+   1. TOP NAVIGATION BAR (LEAN TABS ON TOP RIGHT)
    ========================================================================== */
 
-.solitary-pull-rig {
-  position: fixed;
+.brutal-header {
+  position: sticky;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90px;
-  height: 280px;
-  z-index: 9999;
-  pointer-events: none;
+  z-index: 100;
+  background: var(--bg-canvas);
+  border-bottom: var(--border-thick);
+  padding: 14px 24px;
 }
 
-.cord-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.pull-handle {
-  position: absolute;
-  top: 130px;
-  left: 45px;
-  transform: translate(-50%, 0);
-  cursor: grab;
-  touch-action: none;
-  pointer-events: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: filter 0.3s ease;
-}
-
-.pull-handle:active {
-  cursor: grabbing;
-}
-
-.handle-ring {
-  width: 12px;
-  height: 12px;
-  border: 2px solid #C4A76A;
-  border-radius: 50%;
-  margin-bottom: -2px;
-}
-
-.handle-bell {
-  position: relative;
-  width: 20px;
-  height: 38px;
-  background: linear-gradient(90deg, #A88647 0%, #F5DE98 45%, #DFB76C 70%, #7A5E2A 100%);
-  border-radius: 3px 3px 10px 10px;
-  box-shadow: 
-    0 8px 20px rgba(0,0,0,0.6), 
-    inset 0 1px 1px rgba(255,255,255,0.9), 
-    inset 0 -2px 3px rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Subtle glint in the pitch dark */
-html.power-off .handle-bell {
-  box-shadow: 
-    0 0 25px rgba(255, 210, 140, 0.35),
-    0 12px 24px rgba(0, 0, 0, 0.95),
-    inset 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-.handle-ridge {
-  position: absolute;
-  top: 10px;
-  width: 100%;
-  height: 2px;
-  background: rgba(0, 0, 0, 0.35);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.3);
-}
-
-.handle-tag {
-  font-family: var(--font-mono);
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #38280D;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  margin-top: 6px;
-}
-
-/* Darkness Veil */
-.ambient-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 500;
-  background: radial-gradient(
-    circle at 50% 10%,
-    transparent 20%,
-    rgba(6, 7, 9, 0.4) 80%
-  );
-  opacity: 1;
-  transition: opacity 0.6s ease;
-}
-
-/* In Power-Off State: Hide the entire website */
-html.power-off {
-  background: #050608 !important;
-}
-
-html.power-off .experience-stage {
-  opacity: 0;
-  pointer-events: none;
-  filter: blur(10px);
-  transform: scale(0.98);
-}
-
-html.power-off .ambient-glow {
-  background: radial-gradient(
-    circle 220px at 50% 145px,
-    rgba(255, 220, 160, 0.08) 0%,
-    #050608 75%
-  );
-}
-
-/* ==========================================================================
-   2. OVERHEAD DANGLING COUNCIL PASSES
-   ========================================================================== */
-
-.experience-stage {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.overhead-rack {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 160px;
-  z-index: 400;
-  pointer-events: none;
-  display: flex;
-  justify-content: center;
-}
-
-.rack-cable {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, #1C1E24 0%, #3E424B 50%, #1C1E24 100%);
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-}
-
-.dangling-passes {
-  display: flex;
-  gap: 48px;
-  margin-top: 0;
-  pointer-events: auto;
-}
-
-.member-pass-mount {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: top center;
-  animation: lanyardSway 5s ease-in-out infinite alternate;
-  animation-delay: var(--sway-delay, 0s);
-  cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.member-pass-mount:hover {
-  transform: translateY(6px) scale(1.05);
-  animation-play-state: paused;
-}
-
-@keyframes lanyardSway {
-  0% { transform: rotate(-1.5deg); }
-  100% { transform: rotate(1.5deg); }
-}
-
-.lanyard-cord {
-  width: 2px;
-  height: 42px;
-  background: linear-gradient(180deg, #383B44 0%, #5E6270 100%);
-  box-shadow: 1px 0 2px rgba(0,0,0,0.3);
-}
-
-.pass-card {
-  width: 130px;
-  background: var(--surface-card);
-  border-radius: 8px;
-  border: 1px solid var(--border-line);
-  box-shadow: 
-    0 12px 28px var(--shadow-diffuse),
-    0 2px 4px rgba(0,0,0,0.06),
-    inset 0 1px 0 rgba(255,255,255,0.8);
-  padding: 10px 10px 12px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: background-color 0.5s ease, border-color 0.5s ease;
-}
-
-.metal-clip {
-  position: absolute;
-  top: -8px;
-  width: 22px;
-  height: 12px;
-  background: linear-gradient(180deg, #D4D6DC 0%, #858994 100%);
-  border-radius: 2px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-}
-
-.pass-header {
-  width: 100%;
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  font-weight: 700;
-  color: var(--accent-glow);
-  margin-top: 6px;
-  margin-bottom: 6px;
+  align-items: center;
 }
 
-.pass-avatar-well {
-  width: 100%;
-  height: 72px;
-  background: var(--well-bg);
-  border-radius: 5px;
-  overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-}
-
-.avatar-ph {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.4s ease;
-}
-
-.avatar-1 { background-image: radial-gradient(circle at 50% 30%, #FF8A65, #D84315); }
-.avatar-2 { background-image: radial-gradient(circle at 50% 30%, #AB47BC, #6A1B9A); }
-.avatar-3 { background-image: radial-gradient(circle at 50% 30%, #42A5F5, #1565C0); }
-.avatar-4 { background-image: radial-gradient(circle at 50% 30%, #66BB6A, #2E7D32); }
-
-.member-pass-mount:hover .avatar-ph {
-  transform: scale(1.08);
-}
-
-.pass-info {
-  margin-top: 8px;
-  text-align: center;
-}
-
-.pass-name {
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-yellow);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  padding: 8px 14px;
+  text-decoration: none;
+  color: var(--ink-black);
   font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brand-badge:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.brand-star {
+  font-size: 14px;
+}
+
+.brand-tag {
+  background: var(--ink-black);
+  color: var(--color-yellow);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+/* Tabs Navigation on Right */
+.tabs-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  background: var(--pure-white);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px #000000;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  color: var(--text-main);
+  letter-spacing: 0.5px;
+  color: var(--ink-black);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
 }
 
-.pass-meta {
-  font-size: 9px;
-  color: var(--text-muted);
-  margin-top: 1px;
+.tab-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #000000;
+  background: var(--color-lime);
+}
+
+.tab-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* Active Tab: Slapped Down with Yellow Fill */
+.tab-btn.active {
+  background: var(--color-yellow);
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-hard-active);
 }
 
 /* ==========================================================================
-   3. HORIZONTAL FESTIVAL ROAD
+   2. SINGLE VIEW STAGE & ZERO-SCROLL TAB SWAPPING
    ========================================================================== */
 
-.festival-road {
+.views-stage {
+  flex: 1;
+  max-width: 1200px;
   width: 100%;
-  height: 100%;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding-top: 170px;
-  padding-bottom: 90px;
-  -webkit-overflow-scrolling: touch;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
 }
 
-/* Hide native scrollbar */
-.festival-road::-webkit-scrollbar {
+/* Tab Views Hidden by Default */
+.tab-view {
   display: none;
 }
 
-.road-stop {
-  flex: 0 0 100vw;
-  height: 100%;
-  scroll-snap-align: start;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 40px;
+/* Active Tab View Pops Instantly into the Frame */
+.tab-view.active {
+  display: block;
+  animation: tabPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.stop-inner {
+@keyframes tabPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Common Section Heading for Views */
+.view-header {
+  margin-bottom: 28px;
+}
+
+.view-pill {
+  display: inline-block;
+  background: var(--color-lime);
+  border: var(--border-medium);
+  box-shadow: 3px 3px 0px #000000;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+}
+
+.view-title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.view-subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #4A4A4A;
+  max-width: 680px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   3. NEO-BRUTALIST BUTTONS & CARDS
+   ========================================================================== */
+
+.brutal-card {
+  background: var(--pure-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.brutal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 22px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hard-hover);
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-hard-active);
+}
+
+.btn-primary {
+  background: var(--color-coral);
+  color: var(--pure-white);
+}
+
+.btn-ghost {
+  background: var(--pure-white);
+  color: var(--ink-black);
+}
+
+.btn-black {
+  background: var(--ink-black);
+  color: var(--pure-white);
+}
+
+.btn-small {
+  padding: 7px 12px;
+  font-size: 9.5px;
+  background: var(--pure-white);
+}
+
+.btn-large {
+  padding: 18px 36px;
+  font-size: 14px;
+}
+
+.btn-full {
   width: 100%;
-  max-width: 1040px;
+}
+
+/* Background Color Helpers */
+.bg-yellow { background-color: var(--color-yellow) !important; }
+.bg-lime { background-color: var(--color-lime) !important; }
+.bg-coral { background-color: var(--color-coral) !important; color: #FFF; }
+.bg-lavender { background-color: var(--color-lavender) !important; }
+.bg-cream { background-color: var(--color-cream) !important; }
+
+/* ==========================================================================
+   4. BENTO GRID (VIEW 1: OVERVIEW)
+   ========================================================================== */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.bento-tile {
+  background: var(--pure-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  padding: 24px;
+  position: relative;
   display: flex;
   flex-direction: column;
 }
 
-.stop-sub {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  color: var(--accent-glow);
-  display: block;
-  margin-bottom: 6px;
+/* Tile 1: Hero Billboard (Spans 2 cols, 2 rows) */
+.tile-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: var(--color-yellow);
+  justify-content: space-between;
 }
 
-.stop-title {
+.tile-sticker {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--ink-black);
+  color: var(--pure-white);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  transform: rotate(-2deg);
+  margin-bottom: 16px;
+}
+
+.hero-headline {
   font-family: var(--font-display);
   font-size: 42px;
   font-weight: 800;
+  line-height: 1.08;
   letter-spacing: -1px;
-  line-height: 1.1;
-  color: var(--text-main);
 }
 
-.stop-desc {
+.hero-subtext {
   font-size: 15px;
-  color: var(--text-muted);
-  max-width: 620px;
-  margin-top: 8px;
-  line-height: 1.5;
+  font-weight: 600;
+  margin-top: 14px;
+  line-height: 1.45;
 }
 
-/* STOP 1: Gates Layout */
-.gates-dashboard {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 24px;
-  margin-top: 28px;
-}
-
-.tactile-well {
-  background: var(--surface-current);
-  border: 1px solid var(--border-line);
-  border-radius: 12px;
-  padding: 22px 24px;
-  box-shadow: 
-    0 12px 24px var(--shadow-diffuse),
-    inset 0 1px 0 rgba(255,255,255,0.7);
-}
-
-.well-label {
+.marquee-strip {
+  margin: 20px -24px;
+  background: var(--ink-black);
+  color: var(--color-lime);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--text-muted);
-  display: block;
-  margin-bottom: 14px;
+  padding: 7px 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
-.countdown-grid {
+.marquee-track {
+  display: inline-block;
+  animation: marqueeLoop 18s linear infinite;
+}
+
+@keyframes marqueeLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-btn-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Tile 2: Countdown (Lime) */
+.tile-countdown {
+  background: var(--color-lime);
+  justify-content: space-between;
+}
+
+.tile-header-bar {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.time-pod {
-  background: var(--well-bg);
-  padding: 10px 14px;
-  border-radius: 8px;
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-coral);
+  border: 1.5px solid #000;
+}
+
+.tile-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.countdown-digits {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 8px 0;
+}
+
+.digit-chunk {
   text-align: center;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
 }
 
-.time-digit {
+.chunk-val {
   font-family: var(--font-display);
   font-size: 32px;
   font-weight: 800;
-  color: var(--text-main);
   line-height: 1;
   display: block;
 }
 
-.time-unit {
+.chunk-lbl {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 700;
-  color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 3px;
   display: block;
 }
 
-.time-colon {
+.chunk-sep {
   font-family: var(--font-display);
   font-size: 26px;
   font-weight: 800;
-  color: var(--text-muted);
 }
 
-.headliner-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.headliner-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
-  background: var(--well-bg);
-  border-radius: 6px;
-}
-
-.hl-badge {
+.tile-footnote {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
-  background: var(--accent-glow);
-  color: #FFFFFF;
-  padding: 2px 6px;
-  border-radius: 3px;
 }
 
-.hl-name {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.action-dock {
-  display: flex;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.tactile-action-btn {
-  background: #D4D2CA;
-  border: none;
-  border-radius: 8px;
-  padding: 3px;
-  cursor: pointer;
-  box-shadow: 0 6px 14px var(--shadow-diffuse);
-}
-
-.tactile-action-btn .btn-face {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 26px;
-  background: linear-gradient(180deg, #FFFFFF 0%, #ECE9DF 100%);
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #1A1B20;
-  box-shadow: inset 0 1px 1px #FFFFFF, 0 2px 3px rgba(0,0,0,0.1);
-  transition: transform 0.08s ease;
-}
-
-.tactile-action-btn:active .btn-face {
-  transform: translateY(2px);
-  background: #DFDDD4;
-}
-
-.tactile-action-btn.primary .btn-face {
-  background: linear-gradient(180deg, #FF623D 0%, #DE3811 100%);
-  color: #FFFFFF;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 4px 10px rgba(255,74,34,0.4);
-}
-
-.tactile-action-btn.full-width {
-  width: 100%;
-}
-
-/* STOP 2: Competitions Grid */
-.competition-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.comp-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-line);
-  border-radius: 10px;
-  padding: 18px 16px;
-  box-shadow: 0 10px 22px var(--shadow-diffuse);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.25s ease;
-}
-
-.comp-card:hover {
-  transform: translateY(-4px);
-}
-
-.comp-tag {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--accent-glow);
-}
-
-.comp-name {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  margin-top: 4px;
-  color: var(--text-main);
-}
-
-.comp-type {
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.35;
-  margin-top: 4px;
-}
-
-.comp-meta {
-  display: flex;
+/* Tile 3: Headliner (Electric Coral) */
+.tile-headliner {
+  background: var(--color-coral);
+  color: var(--pure-white);
   justify-content: space-between;
+}
+
+.hl-badge {
+  background: var(--ink-black);
+  color: var(--color-yellow);
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 700;
-  color: var(--text-muted);
-  margin-top: auto;
-  padding-top: 14px;
+  padding: 3px 6px;
+  display: inline-block;
+  margin-bottom: 8px;
 }
 
-.comp-btn {
-  margin-top: 12px;
-  width: 100%;
-  padding: 9px;
-  background: var(--well-bg);
-  border: 1px solid var(--border-line);
-  border-radius: 5px;
+.hl-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hl-desc {
+  font-size: 11px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* Tile 4: Council Peek */
+.tile-council-peek {
+  background: var(--pure-white);
+  justify-content: space-between;
+}
+
+.avatar-stack {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.avatar-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  margin-right: -10px;
+  background-size: cover;
+}
+
+.av-1 { background-color: var(--color-coral); }
+.av-2 { background-color: var(--color-lime); }
+.av-3 { background-color: var(--color-yellow); }
+.av-4 { background-color: var(--color-lavender); }
+
+.peek-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.peek-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  margin-top: 2px;
+}
+
+/* Tile 5: Dispatch Peek */
+.tile-dispatch-peek {
+  background: var(--color-lavender);
+  justify-content: space-between;
+}
+
+.dispatch-quote {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.dispatch-sender {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* Tile 6: Arenas Banner (Spans 2 cols) */
+.tile-arenas-banner {
+  grid-column: span 2;
+  background: var(--color-cyan);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.banner-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.banner-desc {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   5. VIEW 2: COUNCIL
+   ========================================================================== */
+
+.council-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.member-box {
+  padding: 24px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card-pin {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 14px;
+}
+
+.member-avatar {
+  width: 90px;
+  height: 90px;
+  border: var(--border-thick);
+  border-radius: 50%;
+  margin-bottom: 14px;
+  box-shadow: 3px 3px 0px #000;
+}
+
+.member-role {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--ink-black);
+  color: var(--pure-white);
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.member-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.member-bio {
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.member-social {
+  margin-top: auto;
+  padding-top: 16px;
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 700;
-  color: var(--text-main);
-  cursor: pointer;
-  transition: background 0.15s ease;
 }
 
-.comp-btn:hover {
-  background: var(--accent-glow);
-  color: #FFFFFF;
-}
-
-/* STOP 3: Darkroom Corkboard */
-.darkroom-corkboard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.2fr;
-  gap: 18px;
+.recruitment-strip {
   margin-top: 28px;
-  align-items: start;
+  padding: 28px 32px;
+  background: var(--color-lime);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
 }
 
-.polaroid-photo {
-  background: #FFFDF8;
-  padding: 10px 10px 24px;
-  border-radius: 3px;
-  box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+.recruit-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--ink-black);
+  color: var(--color-lime);
+  padding: 2px 8px;
+}
+
+.recruit-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.recruit-desc {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   6. VIEW 3: FESTIVAL
+   ========================================================================== */
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.schedule-card {
+  padding: 24px;
+}
+
+.sched-day-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--color-yellow);
+  border: var(--border-medium);
+  padding: 3px 8px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.sched-stage {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.sched-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sched-list li {
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px dashed #DDD;
+  padding-bottom: 8px;
+}
+
+.sched-list span {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-coral);
+  display: block;
+  font-size: 10px;
+}
+
+.fest-action-box {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   7. VIEW 4: ARENAS
+   ========================================================================== */
+
+.arenas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.arena-box {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.arena-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.arena-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.arena-type {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.arena-stats {
+  margin-top: auto;
+  padding: 16px 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   8. VIEW 5: DISPATCH
+   ========================================================================== */
+
+.dispatch-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.polaroid-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.polaroid {
+  padding: 12px 12px 24px;
+  background: var(--pure-white);
   position: relative;
-  transition: transform 0.3s ease;
-}
-
-.polaroid-photo:hover {
-  transform: scale(1.04) rotate(0deg) !important;
-  z-index: 10;
+  text-align: center;
 }
 
 .pol-1 { transform: rotate(-2deg); }
-.pol-2 { transform: rotate(3deg); }
+.pol-2 { transform: rotate(1.5deg); }
 .pol-3 { transform: rotate(-1.5deg); }
 
-.tape-strip {
+.tape-badge {
   position: absolute;
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 50px;
-  height: 18px;
-  background: rgba(230, 220, 190, 0.7);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-}
-
-.photo-paper {
-  width: 100%;
-  height: 120px;
-  background: #252830;
-  border-radius: 2px;
-}
-
-.photo-bg-1 { background-image: radial-gradient(circle, #E65100, #3E2723); }
-.photo-bg-2 { background-image: radial-gradient(circle, #1A237E, #0D47A1); }
-.photo-bg-3 { background-image: radial-gradient(circle, #311B92, #004D40); }
-
-.polaroid-caption {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  color: #3B3C42;
-  margin-top: 10px;
-  text-align: center;
-}
-
-.dispatch-terminal {
-  background: #0E1014;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
-  padding: 16px;
-  box-shadow: 0 14px 28px rgba(0,0,0,0.6);
-}
-
-.terminal-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.dot-red { width: 7px; height: 7px; background: #FF5F56; border-radius: 50%; }
-.dot-yellow { width: 7px; height: 7px; background: #FFBD2E; border-radius: 50%; }
-.dot-green { width: 7px; height: 7px; background: #27C93F; border-radius: 50%; }
-
-.terminal-title {
+  background: rgba(255, 230, 0, 0.85);
+  border: 1.5px solid #000;
   font-family: var(--font-mono);
   font-size: 8px;
-  color: #8C92A0;
-  margin-left: 6px;
+  font-weight: 700;
+  padding: 2px 10px;
 }
 
-.term-text {
-  font-size: 13px;
-  line-height: 1.45;
-  color: #E2E6EF;
+.pol-photo {
+  width: 100%;
+  height: 180px;
+  border: var(--border-medium);
+  background-size: cover;
+  background-position: center;
 }
 
-.term-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 14px;
+.ph-1 { background-color: var(--color-coral); }
+.ph-2 { background-color: var(--color-cyan); }
+.ph-3 { background-color: var(--color-lime); }
+
+.pol-caption {
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 12px;
 }
 
-.term-author { color: var(--accent-glow); }
-.term-link { color: #A3AAB8; text-decoration: none; }
-
-/* STOP 4: Council Command */
-.command-dashboard {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 24px;
-  margin-top: 28px;
+.social-terminal {
+  padding: 28px;
 }
 
-.council-recruitment-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-line);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 14px 28px var(--shadow-diffuse);
-}
-
-.card-crest {
+.terminal-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.crest-emblem {
-  background: var(--accent-glow);
-  color: #050608;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  padding: 4px 8px;
-  border-radius: 4px;
-}
-
-.crest-text {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: var(--text-main);
-}
-
-.roles-strip {
-  display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 20px;
-}
-
-.role-chip {
-  background: var(--well-bg);
-  padding: 6px 10px;
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.contact-box {
-  background: var(--surface-current);
-  border: 1px solid var(--border-line);
-  border-radius: 12px;
-  padding: 22px;
-}
-
-.contact-address {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-main);
   margin-bottom: 14px;
 }
 
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.term-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10B981;
+  border: 1.5px solid #000;
 }
 
-.contact-item {
+.term-label {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--accent-glow);
-  text-decoration: none;
-}
-
-/* ==========================================================================
-   4. TACTILE ROAD NAVIGATION STRIP
-   ========================================================================== */
-
-.road-nav-track {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  background: var(--surface-current);
-  border-top: 1px solid var(--border-line);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  z-index: 400;
-  box-shadow: 0 -4px 16px var(--shadow-diffuse);
-  transition: background-color 0.5s ease;
-}
-
-.track-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: var(--well-bg);
-}
-
-.track-progress {
-  width: 25%;
-  height: 100%;
-  background: var(--accent-glow);
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease;
-}
-
-.milestone-buttons {
-  display: flex;
-  gap: 28px;
-}
-
-.milestone-btn {
-  background: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  padding: 6px 12px;
-  border-radius: 4px;
-  transition: background 0.15s ease;
-}
-
-.ms-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  transition: all 0.25s ease;
-}
-
-.ms-name {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  transition: color 0.25s ease;
 }
 
-.milestone-btn.active .ms-dot {
-  background: var(--accent-glow);
-  box-shadow: 0 0 8px var(--accent-glow);
+.terminal-message {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.milestone-btn.active .ms-name {
-  color: var(--text-main);
+.terminal-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.term-link {
+  color: var(--ink-black);
+  text-decoration: underline;
 }
 
 /* ==========================================================================
-   5. PHYSICAL VIP PASS TICKET DISPENSER
+   9. VIP TICKET DISPENSER MODAL
    ========================================================================== */
 
-.ticket-dispenser-tray {
+.ticket-modal-overlay {
   position: fixed;
-  bottom: -280px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999;
-  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.ticket-dispenser-tray.ejected {
-  transform: translate(-50%, -310px);
+.ticket-modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.physical-ticket {
+.ticket-sheet {
+  width: 90%;
+  max-width: 440px;
+  background: var(--color-yellow);
+  padding: 32px;
   position: relative;
-  width: 330px;
-  background: #FFFDF6;
-  border: 1px dashed #B8B5A8;
-  border-radius: 6px;
-  padding: 18px 22px;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
-  font-family: var(--font-mono);
-  color: #1A1A1E;
+  transform: translateY(12px) rotate(-1deg);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.ticket-cutout {
+.ticket-modal-overlay.active .ticket-sheet {
+  transform: translateY(0) rotate(0deg);
+}
+
+.close-ticket-btn {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
-  background: var(--bg-current);
-  border-radius: 50%;
-}
-.ticket-cutout.left { left: -7px; }
-.ticket-cutout.right { right: -7px; }
-
-.ticket-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  font-weight: 700;
-  color: #FF4A22;
-  margin-bottom: 8px;
-}
-
-.tkt-pass-name {
-  font-family: var(--font-display);
-  font-size: 15px;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  background: var(--pure-white);
+  border: var(--border-medium);
+  box-shadow: 2px 2px 0px #000;
   font-weight: 800;
-  color: #121316;
+  cursor: pointer;
 }
 
-.tkt-holder {
-  font-size: 10px;
-  color: #646875;
-  margin-top: 3px;
-}
-
-.ticket-meta-row {
+.ticket-header-row {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   font-weight: 700;
-  color: #8D919E;
-  margin-top: 14px;
-  border-top: 1px solid #ECEAE0;
-  padding-top: 8px;
+  margin-bottom: 12px;
+}
+
+.ticket-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.ticket-desc {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.ticket-table {
+  margin: 20px 0;
+  background: var(--pure-white);
+  border: var(--border-medium);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.tkt-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-perforated {
+  margin: 16px 0;
+}
+
+.perf-line {
+  border-bottom: 2px dashed #000;
 }
 
 .ticket-barcode {
   text-align: center;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 8px;
-  color: #2D2E33;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 4px;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 990px) {
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tile-hero {
+    grid-column: span 2;
+  }
+  .tile-arenas-banner {
+    grid-column: span 2;
+  }
+  .council-cards-grid, .arenas-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .schedule-grid, .polaroid-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .tabs-nav {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .tile-hero, .tile-arenas-banner {
+    grid-column: span 1;
+  }
+  .council-cards-grid, .arenas-grid {
+    grid-template-columns: 1fr;
+  }
+  .recruitment-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
