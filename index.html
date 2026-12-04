@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="power-off">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELA — Student Council & Festival Broadcast</title>
+  
+  <!-- Premium Industrial & Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Physical Lamp Housing & Spring-Physics Pull Cord -->
+  <header class="overhead-rig" aria-label="Lamp & Power Rig">
+    <div class="lamp-mount">
+      <div class="ceiling-plate"></div>
+      <div class="lamp-socket">
+        <div class="socket-knurl"></div>
+        <div class="bulb-housing">
+          <div class="filament-glow"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draggable Cord Canvas -->
+    <div class="cord-container" id="cordContainer">
+      <canvas id="cordCanvas"></canvas>
+      <div class="pull-handle" id="pullHandle" role="button" tabindex="0" aria-label="Pull cord to turn on lights">
+        <div class="handle-ring"></div>
+        <div class="handle-bell">
+          <div class="handle-groove"></div>
+          <span class="handle-label">PULL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Light Cast Overlay (Radial Tungsten Light Beam) -->
+  <div class="light-cone" id="lightCone" aria-hidden="true"></div>
+
+  <!-- Main Tactile Hardware Chassis -->
+  <main class="console-wrapper" id="consoleWrapper">
+    <section class="master-deck" id="masterDeck">
+      
+      <!-- Top Metal Status Bar with Screws and Debossed Branding -->
+      <div class="deck-header">
+        <div class="deck-screw top-left"></div>
+        <div class="deck-screw top-right"></div>
+        
+        <div class="brand-cluster">
+          <span class="brand-sig">STUDENT EXECUTIVE BODY</span>
+          <h1 class="brand-title">ELA<span>CONSOLE-01</span></h1>
+        </div>
+
+        <div class="signal-cluster">
+          <div class="status-indicator">
+            <span class="status-led power-led"></span>
+            <span class="status-label">SYS PWR</span>
+          </div>
+          <div class="status-indicator">
+            <span class="status-led live-led"></span>
+            <span class="status-label">FEST LIVE</span>
+          </div>
+          <div class="status-badge">COLLEGE COUNCIL ARCHIVE</div>
+        </div>
+      </div>
+
+      <!-- Live Broadcast Deck Faceplate -->
+      <div class="deck-surface">
+        
+        <!-- Left Plate: Rotary Festival Frequency Tuner -->
+        <div class="rack-panel tuner-panel">
+          <div class="panel-tag">EVENT TUNER // RF-04</div>
+          
+          <div class="display-well">
+            <div class="lcd-screen" id="tunerDisplay">
+              <div class="lcd-top-bar">
+                <span class="lcd-mode">STATION SCAN</span>
+                <span class="lcd-freq" id="freqIndicator">104.2 MHZ</span>
+              </div>
+              <div class="lcd-main">
+                <span class="lcd-event-code" id="eventCode">FEST-2026</span>
+                <h2 class="lcd-event-name" id="eventName">SPRING CARNIVAL & SOUNDCLASH</h2>
+              </div>
+              <div class="lcd-footer">
+                <span class="lcd-date" id="eventDate">MAR 28 • QUAD STAGE</span>
+                <span class="lcd-status-pill" id="eventStatus">TICKETS LIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rotary Knob with Knurled Rim and Degree Dial -->
+          <div class="dial-mount">
+            <div class="dial-ticks" aria-hidden="true"></div>
+            <div class="knob-chassis" id="rotaryKnob" role="slider" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" tabindex="0">
+              <div class="knob-cap">
+                <div class="knob-indicator"></div>
+              </div>
+            </div>
+            <div class="dial-hint">ROTATE TO SCAN EVENTS</div>
+          </div>
+        </div>
+
+        <!-- Center Plate: Visual Radar & Social Media Stream -->
+        <div class="rack-panel stream-panel">
+          <div class="panel-tag">DIRECT FEED // COUNCIL DESK</div>
+          <div class="crt-screen">
+            <div class="crt-scanline"></div>
+            <div class="crt-content" id="feedContent">
+              <div class="crt-badge">LATEST DISPATCH</div>
+              <p class="crt-headline" id="feedHeadline">Recruitment drive for Cultural Logistics & Stage Production opens this Friday.</p>
+              <div class="crt-meta">
+                <span>POSTED BY ELA MEDIA WING</span>
+                <span>• 2H AGO</span>
+              </div>
+            </div>
+            <!-- Dynamic Oscilloscope Waveform Canvas -->
+            <canvas id="scopeCanvas" class="scope-canvas"></canvas>
+          </div>
+
+          <!-- Quick Action Buttons on Stamped Aluminum -->
+          <div class="button-strip">
+            <button class="tactile-btn" id="btnRecruit">
+              <span class="btn-top">JOIN COUNCIL</span>
+            </button>
+            <button class="tactile-btn" id="btnSchedule">
+              <span class="btn-top">FEST SCHEDULE</span>
+            </button>
+            <button class="tactile-btn accent-orange" id="btnPass">
+              <span class="btn-top">CLAIM PASS</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Plate: Channel Mixer & Master Faders -->
+        <div class="rack-panel mixer-panel">
+          <div class="panel-tag">ENERGY MIXER // LIVE LEVEL</div>
+          
+          <div class="fader-bank">
+            <div class="fader-channel">
+              <span class="fader-tag">HYPE</span>
+              <div class="fader-well">
+                <input type="range" class="tactile-slider" id="sliderHype" min="0" max="100" value="78" />
+              </div>
+              <span class="fader-val" id="valHype">78%</span>
+            </div>
+
+            <div class="fader-channel">
+              <span class="fader-tag">BASS</span>
+              <div class="fader-well">
+                <input type="range" class="tactile-slider" id="sliderBass" min="0" max="100" value="92" />
+              </div>
+              <span class="fader-val" id="valBass">92%</span>
+            </div>
+
+            <div class="fader-channel">
+              <span class="fader-tag">LIGHTS</span>
+              <div class="fader-well">
+                <input type="range" class="tactile-slider" id="sliderLights" min="0" max="100" value="65" />
+              </div>
+              <span class="fader-val" id="valLights">65%</span>
+            </div>
+          </div>
+
+          <!-- Master Kill Switch -->
+          <div class="switch-box">
+            <span class="switch-tag">STAGE POWER</span>
+            <button class="rocker-switch active" id="rockerSwitch" role="switch" aria-checked="true">
+              <span class="rocker-side on">ON</span>
+              <span class="rocker-side off">OFF</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Chassis Flange with Torx Screws & Mechanical Footing -->
+      <div class="deck-footer">
+        <div class="deck-screw bottom-left"></div>
+        <div class="deck-screw bottom-right"></div>
+        <span class="footer-engraving">MODULAR AUDIO-VISUAL DISPATCH SYSTEM • DESIGNED FOR ELA</span>
+        <span class="footer-serial">SER. NO. ELA-2026-X109</span>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Mechanical Pass Print Slot (Hidden until triggered) -->
+  <div class="print-tray" id="printTray" aria-hidden="true">
+    <div class="ticket-slip" id="ticketSlip">
+      <div class="ticket-header">
+        <span class="tkt-badge">OFFICIAL VIP ADMIT</span>
+        <span class="tkt-code">#ELA-00421</span>
+      </div>
+      <div class="ticket-body">
+        <div class="tkt-title">SPRING CARNIVAL '26</div>
+        <div class="tkt-meta">STAGE ACCESS • VIP ZONE</div>
+      </div>
+      <div class="ticket-tear">----------------- TEAR HERE -----------------</div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
