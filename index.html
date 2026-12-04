@@ -3,417 +3,366 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELA — Student Council & Cultural Fest '26</title>
-  
-  <!-- Punchy Display & Monospace Typography -->
+  <title>ELA Student Council — [COLLEGE NAME]</title>
+  <meta name="description" content="Official student council notice board for [COLLEGE NAME]. Events, announcements, student voice, and team directory." />
+
+  <!-- Inline SVG Favicon (Warm Risograph Stamp) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23E8512F'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='900' fill='%23F6EEDD' text-anchor='middle'>E</text></svg>" />
+
+  <!-- Google Fonts: Fraunces (Expressive Riso Print Headline) + Plus Jakarta Sans (Crystal Clean Body) + Space Mono (Stamps) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Top Neo-Brutalist Navigation Bar -->
-  <header class="brutal-header">
+  <!-- Background Paper Texture Grain Layer -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Accessible Skip Link -->
+  <a href="#mainContent" class="skip-link">Skip to board content</a>
+
+  <!-- Navigation Bar: Calm, Plain Labels with One Primary Action -->
+  <header class="board-header">
     <div class="header-inner">
-      
-      <!-- Brand Crest on Left -->
-      <a href="#overview" class="brand-badge" id="brandLink">
-        <span class="brand-star">★</span>
-        <span class="brand-name">ELA COUNCIL</span>
-        <span class="brand-tag">FEST '26</span>
-      </a>
+      <div class="council-brand">
+        <span class="brand-stamp">ELA</span>
+        <div class="brand-text">
+          <span class="brand-title">STUDENT COUNCIL</span>
+          <span class="brand-sub">[COLLEGE NAME]</span>
+        </div>
+      </div>
 
-      <!-- Lean Tabs on Top Right -->
-      <nav class="tabs-nav" aria-label="Main Navigation">
-        <button class="tab-btn active" data-tab="overview">OVERVIEW</button>
-        <button class="tab-btn" data-tab="council">COUNCIL</button>
-        <button class="tab-btn" data-tab="festival">FESTIVAL</button>
-        <button class="tab-btn" data-tab="arenas">ARENAS</button>
-        <button class="tab-btn" data-tab="dispatch">DISPATCH</button>
+      <nav class="board-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#events" class="nav-link">Events</a></li>
+          <li><a href="#announcements" class="nav-link">Announcements</a></li>
+          <li><a href="#team" class="nav-link">Team</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="#ideabox" class="nav-cta">Drop an Idea</a></li>
+        </ul>
       </nav>
-
     </div>
   </header>
 
-  <!-- Single View Stage (Zero Scroll Swapping) -->
-  <main class="views-stage" id="viewsStage">
+  <main id="mainContent" class="board-container">
 
     <!-- ===================================================================
-         VIEW 1: OVERVIEW (THE BENTO GRID HUB)
+         1. HERO SECTION: WARM, CALM, DIRECT
          =================================================================== -->
-    <section class="tab-view active" id="view-overview" data-view="overview">
-      <div class="bento-grid">
+    <section class="hero-strip" aria-label="Introduction">
+      <div class="hero-badge">OFFICIAL STUDENT BOARD • NOTICE SHEET 2026</div>
+      <h1 class="hero-heading riso-text">
+        The student voice, campus events, and open notices—pinned right here.
+      </h1>
+      <p class="hero-summary">
+        We are the elected ELA Student Council at [COLLEGE NAME]. We coordinate student activities, bring student suggestions to college leadership, and keep our campus community connected.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         2. OFFICIAL ANNOUNCEMENTS (THE OFFICIAL LAYER: STRAIGHT, HIGH-CONTRAST)
+         =================================================================== -->
+    <section class="board-section official-layer" id="announcements" aria-label="Official Announcements">
+      <div class="section-tag-row">
+        <span class="official-pill">OFFICIAL NOTICES</span>
+        <span class="official-meta">VERIFIED BY COUNCIL & FACULTY</span>
+      </div>
+
+      <div class="official-notice-paper">
+        <div class="paper-header">
+          <div class="notice-title-group">
+            <span class="bulletin-no">BULLETIN REF: [NOTICE-04]</span>
+            <h2 class="notice-main-title">[UPCOMING ACADEMIC & COUNCIL ASSEMBLY]</h2>
+          </div>
+          <span class="notice-date">[POSTED: DATE TBD]</span>
+        </div>
+
+        <div class="notice-body">
+          <p>
+            This section holds verified, dated announcements from college administration and the student council. It is styled with clean lines, high contrast, and zero tilt so that students, teachers, and department heads can read essential notices comfortably on any screen.
+          </p>
+          <ul class="notice-bullet-list">
+            <li><strong>[NOTICE ITEM 1]:</strong> [Add details about upcoming semester schedules, holiday declarations, or student council meetings here].</li>
+            <li><strong>[NOTICE ITEM 2]:</strong> [Add details about open office hours with council faculty advisors here].</li>
+            <li><strong>[NOTICE ITEM 3]:</strong> [Add guidelines for submitting club budget proposals or hall bookings here].</li>
+          </ul>
+        </div>
+
+        <div class="paper-footer">
+          <span>ISSUED BY: ELA EXECUTIVE COUNCIL</span>
+          <span>ATTESTED FOR CAMPUS RECORD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. EVENTS BOARD (THE FUN LAYER: PINNED NOTES, WASHI TAPE, 1 FEST POSTER)
+         =================================================================== -->
+    <section class="board-section fun-layer" id="events" aria-label="Upcoming Events">
+      <div class="section-tag-row">
+        <span class="fun-pill">CAMPUS CALENDAR</span>
+        <span class="fun-hint">PINNED UPCOMING EVENTS</span>
+      </div>
+
+      <div class="events-cork-layout">
         
-        <!-- Tile 1: Main Billboard (2x2) -->
-        <article class="bento-tile tile-hero">
-          <div class="tile-sticker">OFFICIAL REVEAL</div>
-          <h1 class="hero-headline">WHERE CAMPUS ENERGY BREAKS FREE.</h1>
-          <p class="hero-subtext">
-            Three days of unbridled music, high-stakes student arenas, and non-stop night stages at the Central Quad.
+        <!-- Pinned Note 1 -->
+        <article class="pinned-note note-yellow tilt-left">
+          <div class="washi-tape"></div>
+          <span class="note-cat">STUDENT WORKSHOP</span>
+          <h3 class="note-title">[WORKSHOP / CLUB MEET]</h3>
+          <p class="note-desc">[Short description of the event: discussion topic, guest speaker, or agenda].</p>
+          <div class="note-meta-row">
+            <span>📅 [DATE: TBD]</span>
+            <span>📍 [VENUE: AUDITORIUM / HALL]</span>
+          </div>
+        </article>
+
+        <!-- Pinned Note 2 -->
+        <article class="pinned-note note-cream tilt-right">
+          <div class="pushpin"></div>
+          <span class="note-cat">SPORTS & CULTURE</span>
+          <h3 class="note-title">[INTER-DEPARTMENT CLASH]</h3>
+          <p class="note-desc">[Details regarding sports tryouts, cultural league entries, or squad registrations].</p>
+          <div class="note-meta-row">
+            <span>📅 [DATE: TBD]</span>
+            <span>📍 [CAMPUS GROUNDS]</span>
+          </div>
+        </article>
+
+        <!-- Featured Cultural Fest Poster (Gets ONE special riso poster, not the whole site) -->
+        <article class="fest-poster tilt-poster">
+          <div class="poster-badge">ANNUAL FEATURED FESTIVAL</div>
+          <h3 class="poster-title riso-poster-text">[ANNUAL CULTURAL FEST]</h3>
+          <p class="poster-tagline">Three days of stage performances, music showcases, and campus arts.</p>
+          <div class="poster-dates-box">
+            <span>FESTIVAL DATES:</span>
+            <strong>[ADD FEST DATES HERE]</strong>
+          </div>
+          <div class="poster-action">
+            <span class="poster-pill">SCHEDULE RELEASING SOON</span>
+          </div>
+        </article>
+
+        <!-- Pinned Note 3 -->
+        <article class="pinned-note note-blue tilt-left">
+          <div class="washi-tape tape-blue"></div>
+          <span class="note-cat">OPEN INITIATIVE</span>
+          <h3 class="note-title">[CAMPUS VOLUNTEER DRIVE]</h3>
+          <p class="note-desc">[Information for students interested in volunteering with the event logistics or media team].</p>
+          <div class="note-meta-row">
+            <span>📅 [DATE: TBD]</span>
+            <span>📍 [STUDENT CENTER]</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. DROP AN IDEA BOX (STUDENT SUGGESTIONS & COMPLAINTS)
+         =================================================================== -->
+    <section class="board-section" id="ideabox" aria-label="Drop an Idea Box">
+      <div class="section-tag-row">
+        <span class="fun-pill">STUDENT VOICE</span>
+        <span class="fun-hint">ANONYMOUS & OPEN SUGGESTIONS</span>
+      </div>
+
+      <div class="idea-box-board">
+        <div class="idea-box-info">
+          <h2 class="idea-box-title">Drop an Idea or Concern</h2>
+          <p class="idea-box-desc">
+            Have a suggestion to improve campus life, an idea for an event, or a general question? Leave a note here. The council reviews student notes during our weekly meetings.
+          </p>
+          <div class="idea-respect-box">
+            <strong>Respectful Use Notice:</strong>
+            <span>Constructive ideas help everyone. Please keep notes helpful, respectful of faculty and fellow students.</span>
+          </div>
+        </div>
+
+        <!-- Interactive Suggestion Card Form -->
+        <div class="idea-card-mount">
+          <div class="washi-tape"></div>
+          <form class="idea-form" id="ideaForm">
+            <label for="studentCategory" class="form-label">Category</label>
+            <select id="studentCategory" class="form-select" required>
+              <option value="Campus Improvement">Campus & Facilities</option>
+              <option value="Event Suggestion">Event or Fest Idea</option>
+              <option value="Academic Welfare">Student Welfare</option>
+              <option value="General Query">General Question</option>
+            </select>
+
+            <label for="studentIdeaText" class="form-label">Your Note</label>
+            <textarea id="studentIdeaText" class="form-textarea" rows="4" placeholder="Write your suggestion or message here..." required></textarea>
+
+            <button type="submit" class="brutal-stamp-btn" id="btnDropIdea">
+              <span>PIN NOTE TO BOARD</span>
+            </button>
+          </form>
+
+          <!-- Drop Confirmation Toast / Paper Slip (Appears when submitted) -->
+          <div class="idea-receipt" id="ideaReceipt" aria-live="polite">
+            <span class="receipt-stamp">NOTE PINNED!</span>
+            <p>Thank you! Your suggestion has been added to our board review list.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. COUNCIL TEAM (MEMBER ID CARDS WITH CLEAR PLACEHOLDERS)
+         =================================================================== -->
+    <section class="board-section" id="team" aria-label="Student Council Team">
+      <div class="section-tag-row">
+        <span class="official-pill">EXECUTIVE TEAM</span>
+        <span class="official-meta">COUNCIL LEADERSHIP [YEAR]</span>
+      </div>
+
+      <h2 class="section-title">The Council Representatives</h2>
+      <p class="section-intro">Here to listen, advocate, and organize for our student body. Reach out directly anytime.</p>
+
+      <div class="team-cards-grid">
+        
+        <!-- Member 1: President -->
+        <div class="id-card tilt-left" tabindex="0">
+          <div class="paper-clip"></div>
+          <div class="id-photo-well">
+            <div class="id-avatar-placeholder">PHOTO</div>
+          </div>
+          <span class="id-role">PRESIDENT</span>
+          <h3 class="id-name">[PRESIDENT NAME]</h3>
+          <p class="id-detail">[Department / Year]</p>
+          <div class="id-contact-chip">[contact@college.edu]</div>
+        </div>
+
+        <!-- Member 2: Vice President / General Sec -->
+        <div class="id-card tilt-right" tabindex="0">
+          <div class="paper-clip"></div>
+          <div class="id-photo-well">
+            <div class="id-avatar-placeholder">PHOTO</div>
+          </div>
+          <span class="id-role">VICE PRESIDENT</span>
+          <h3 class="id-name">[VICE PRESIDENT NAME]</h3>
+          <p class="id-detail">[Department / Year]</p>
+          <div class="id-contact-chip">[contact@college.edu]</div>
+        </div>
+
+        <!-- Member 3: Cultural Secretary -->
+        <div class="id-card tilt-left" tabindex="0">
+          <div class="paper-clip"></div>
+          <div class="id-photo-well">
+            <div class="id-avatar-placeholder">PHOTO</div>
+          </div>
+          <span class="id-role">CULTURAL SECRETARY</span>
+          <h3 class="id-name">[CULTURAL SEC NAME]</h3>
+          <p class="id-detail">[Department / Year]</p>
+          <div class="id-contact-chip">[contact@college.edu]</div>
+        </div>
+
+        <!-- Member 4: Media & PR Lead -->
+        <div class="id-card tilt-right" tabindex="0">
+          <div class="paper-clip"></div>
+          <div class="id-photo-well">
+            <div class="id-avatar-placeholder">PHOTO</div>
+          </div>
+          <span class="id-role">MEDIA & SOCIALS</span>
+          <h3 class="id-name">[MEDIA LEAD NAME]</h3>
+          <p class="id-detail">[Department / Year]</p>
+          <div class="id-contact-chip">[@INSTAGRAM_HANDLE]</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CLUBS & GET INVOLVED (CLEAN ACCESSIBLE LIST)
+         =================================================================== -->
+    <section class="board-section official-layer" id="clubs" aria-label="Clubs and Committees">
+      <div class="section-tag-row">
+        <span class="official-pill">CAMPUS CLUBS</span>
+        <span class="official-meta">AFFILIATED STUDENT BODIES</span>
+      </div>
+
+      <div class="clubs-paper-board">
+        <h2 class="notice-main-title">Student Committees & Working Groups</h2>
+        <p class="clubs-intro">
+          Looking to join an active wing or start a recognized student group? The council supports and funds student initiatives across campus.
+        </p>
+
+        <div class="club-rows">
+          <div class="club-entry">
+            <strong>[CULTURAL & FINE ARTS WING]:</strong>
+            <span>Handles music, theatre, debate, and fine arts showcases.</span>
+          </div>
+          <div class="club-entry">
+            <strong>[MEDIA & BROADCAST WING]:</strong>
+            <span>Photography, social media coverage, graphic design, and council bulletins.</span>
+          </div>
+          <div class="club-entry">
+            <strong>[SPORTS & RECREATION WING]:</strong>
+            <span>Inter-college tournaments, campus leagues, and physical wellness.</span>
+          </div>
+          <div class="club-entry">
+            <strong>[SOCIAL WELFARE & OUTREACH]:</strong>
+            <span>Community drives, peer tutoring, and campus sustainability initiatives.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. CONTACT & CLOSING SECTION (THE MEMORABLE RUBBER STAMP FINALE)
+         =================================================================== -->
+    <footer class="board-section contact-footer" id="contact" aria-label="Contact Information">
+      <div class="footer-paper">
+        <div class="footer-left">
+          <span class="official-pill">GET IN TOUCH</span>
+          <h2 class="footer-heading riso-text">Our Doors Are Always Open</h2>
+          <p class="footer-desc">
+            Whether you are a student with a question or a faculty member collaborating on an event, reach out to us directly.
           </p>
           
-          <!-- Infinite Marquee Tape -->
-          <div class="marquee-strip">
-            <div class="marquee-track">
-              <span>★ 3 DAYS OF SOUND ★ 12 BANDS ★ 4 ARENAS ★ OVER $6,000 PRIZES ★ 40+ COLLEGES ★</span>
-              <span>★ 3 DAYS OF SOUND ★ 12 BANDS ★ 4 ARENAS ★ OVER $6,000 PRIZES ★ 40+ COLLEGES ★</span>
+          <div class="contact-details-list">
+            <div class="contact-row">
+              <span class="contact-label">Council Room:</span>
+              <span class="contact-val">[STUDENT ACTIVITY CENTER, ROOM 102]</span>
             </div>
-          </div>
-
-          <div class="hero-btn-row">
-            <button class="brutal-btn btn-primary" id="btnHeroClaim">CLAIM VIP PASS</button>
-            <button class="brutal-btn btn-ghost" data-jump="festival">VIEW TIMELINE →</button>
-          </div>
-        </article>
-
-        <!-- Tile 2: Live Countdown Clock (1x1, Lime) -->
-        <article class="bento-tile tile-countdown">
-          <div class="tile-header-bar">
-            <span class="status-dot"></span>
-            <span class="tile-tag">COUNTDOWN</span>
-          </div>
-          <div class="countdown-digits">
-            <div class="digit-chunk">
-              <span class="chunk-val" id="cntDays">24</span>
-              <span class="chunk-lbl">DAYS</span>
+            <div class="contact-row">
+              <span class="contact-label">Official Email:</span>
+              <a href="mailto:council@college.edu" class="contact-link">[COUNCIL-EMAIL@COLLEGE.EDU]</a>
             </div>
-            <span class="chunk-sep">:</span>
-            <div class="digit-chunk">
-              <span class="chunk-val" id="cntHours">14</span>
-              <span class="chunk-lbl">HRS</span>
-            </div>
-            <span class="chunk-sep">:</span>
-            <div class="digit-chunk">
-              <span class="chunk-val" id="cntMins">32</span>
-              <span class="chunk-lbl">MIN</span>
-            </div>
-          </div>
-          <div class="tile-footnote">GATES OPEN MARCH 28</div>
-        </article>
-
-        <!-- Tile 3: Main Stage Headliner Teaser (1x1, Electric Coral) -->
-        <article class="bento-tile tile-headliner">
-          <div class="tile-header-bar">
-            <span class="tile-tag">STAGE 01 HEADLINER</span>
-          </div>
-          <div class="headliner-content">
-            <span class="hl-badge">DAY 01 NIGHT</span>
-            <h2 class="hl-title">The Bombay Acoustic Project</h2>
-            <p class="hl-desc">Indie-folk ensemble opening the Quad Stage.</p>
-          </div>
-          <button class="brutal-btn btn-small" data-jump="festival">ALL 12 BANDS →</button>
-        </article>
-
-        <!-- Tile 4: Council Roster Teaser (1x1, Solar Yellow) -->
-        <article class="bento-tile tile-council-peek">
-          <div class="tile-header-bar">
-            <span class="tile-tag">STUDENT LEADERSHIP</span>
-          </div>
-          <div class="council-peek-body">
-            <div class="avatar-stack">
-              <span class="avatar-bubble av-1"></span>
-              <span class="avatar-bubble av-2"></span>
-              <span class="avatar-bubble av-3"></span>
-              <span class="avatar-bubble av-4"></span>
-            </div>
-            <h2 class="peek-title">Executive Board</h2>
-            <p class="peek-desc">4 portfolios representing 8,000 students.</p>
-          </div>
-          <button class="brutal-btn btn-small" data-jump="council">MEET TEAM →</button>
-        </article>
-
-        <!-- Tile 5: Live Dispatch & Instagram Wall (1x1, Lavender) -->
-        <article class="bento-tile tile-dispatch-peek">
-          <div class="tile-header-bar">
-            <span class="tile-tag">LATEST DISPATCH</span>
-          </div>
-          <div class="dispatch-peek-body">
-            <div class="dispatch-quote">"Merchandise counter and lanyard pick-up opens 10 AM Friday at Central Quad."</div>
-            <span class="dispatch-sender">POSTED BY MEDIA WING</span>
-          </div>
-          <button class="brutal-btn btn-small" data-jump="dispatch">OPEN DISPATCH →</button>
-        </article>
-
-        <!-- Tile 6: Competition Arenas Banner (2x1, Cyber Cyan) -->
-        <article class="bento-tile tile-arenas-banner">
-          <div class="arenas-banner-left">
-            <span class="tile-tag">COLLEGIATE CLASHES</span>
-            <h2 class="banner-title">$6,000+ IN CASH PRIZES</h2>
-            <p class="banner-desc">Western Dance, Battle of the Bands, Runway Fashion, and 36H Hackathon.</p>
-          </div>
-          <button class="brutal-btn btn-primary" data-jump="arenas">REGISTER CREW</button>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 2: COUNCIL (EXECUTIVE ROSTER & JOIN CREW)
-         =================================================================== -->
-    <section class="tab-view" id="view-council" data-view="council">
-      <div class="view-header">
-        <span class="view-pill">STUDENT EXECUTIVE BODY</span>
-        <h2 class="view-title">The Student Council Team</h2>
-        <p class="view-subtitle">Elected by the student body to engineer campus festivals and represent academic welfare.</p>
-      </div>
-
-      <div class="council-cards-grid">
-        
-        <!-- Member 1 -->
-        <div class="brutal-card member-box bg-yellow">
-          <div class="card-pin">★</div>
-          <div class="member-avatar av-1"></div>
-          <span class="member-role">PRESIDENT</span>
-          <h3 class="member-name">Aarav Sharma</h3>
-          <p class="member-bio">Student Executive Lead & Campus Liaison.</p>
-          <div class="member-social">@ela.president</div>
-        </div>
-
-        <!-- Member 2 -->
-        <div class="brutal-card member-box bg-lime">
-          <div class="card-pin">★</div>
-          <div class="member-avatar av-2"></div>
-          <span class="member-role">CULTURAL SECRETARY</span>
-          <h3 class="member-name">Diya Sen</h3>
-          <p class="member-bio">Fest Director & Stage Programming Lead.</p>
-          <div class="member-social">@diya.sen</div>
-        </div>
-
-        <!-- Member 3 -->
-        <div class="brutal-card member-box bg-coral">
-          <div class="card-pin">★</div>
-          <div class="member-avatar av-3"></div>
-          <span class="member-role">CREATIVE HEAD</span>
-          <h3 class="member-name">Kabir Mehta</h3>
-          <p class="member-bio">Brand Identity, Stage Visuals & Print Media.</p>
-          <div class="member-social">@kabir.creates</div>
-        </div>
-
-        <!-- Member 4 -->
-        <div class="brutal-card member-box bg-lavender">
-          <div class="card-pin">★</div>
-          <div class="member-avatar av-4"></div>
-          <span class="member-role">MEDIA & PR</span>
-          <h3 class="member-name">Meera Nair</h3>
-          <p class="member-bio">Broadcast Dispatch & Social Media Strategy.</p>
-          <div class="member-social">@meera.nair</div>
-        </div>
-
-      </div>
-
-      <!-- Recruitment Banner -->
-      <div class="brutal-card recruitment-strip">
-        <div class="recruit-text">
-          <span class="recruit-badge">RECRUITMENT '26</span>
-          <h3 class="recruit-title">Want to join the backstage crew?</h3>
-          <p class="recruit-desc">Applications for stage logistics, hospitality, photography, and audio engineers are open.</p>
-        </div>
-        <button class="brutal-btn btn-primary" id="btnJoinCrew">APPLY FOR CREW</button>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 3: FESTIVAL (LINEUP & TIMETABLE)
-         =================================================================== -->
-    <section class="tab-view" id="view-festival" data-view="festival">
-      <div class="view-header">
-        <span class="view-pill">THREE-DAY FESTIVAL SCHEDULE</span>
-        <h2 class="view-title">Spring Carnival 2026 Lineup</h2>
-        <p class="view-subtitle">All stages go live at 16:00 daily. Entry strictly requires a verified student admit pass.</p>
-      </div>
-
-      <div class="schedule-grid">
-        
-        <div class="brutal-card schedule-card bg-cream">
-          <div class="sched-day-tag">DAY 01 • MARCH 28</div>
-          <h3 class="sched-stage">THE QUADRANGLE STAGE</h3>
-          <ul class="sched-list">
-            <li><span>16:00</span> <strong>Opening Ceremony & Campus Drum Circle</strong></li>
-            <li><span>18:30</span> <strong>Collegiate Battle of Bands Round 1</strong></li>
-            <li><span>20:30</span> <strong>The Bombay Acoustic Project (Live Set)</strong></li>
-          </ul>
-        </div>
-
-        <div class="brutal-card schedule-card bg-cream">
-          <div class="sched-day-tag">DAY 02 • MARCH 29</div>
-          <h3 class="sched-stage">THE AMPHITHEATER</h3>
-          <ul class="sched-list">
-            <li><span>16:30</span> <strong>Western Street Dance Finals (Rhythm Riot)</strong></li>
-            <li><span>19:00</span> <strong>Sustainable Fashion Showcase (Vogue)</strong></li>
-            <li><span>21:00</span> <strong>Hyphenate Collective (Electronic Night)</strong></li>
-          </ul>
-        </div>
-
-        <div class="brutal-card schedule-card bg-cream">
-          <div class="sched-day-tag">DAY 03 • MARCH 30</div>
-          <h3 class="sched-stage">MAIN GROUNDS</h3>
-          <ul class="sched-list">
-            <li><span>15:00</span> <strong>36-Hour Hacksprint Tech Project Expo</strong></li>
-            <li><span>18:00</span> <strong>Soundclash Rock Band Championship</strong></li>
-            <li><span>21:30</span> <strong>Grand Trophy Gala & Afterparty DJ Set</strong></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="fest-action-box">
-        <button class="brutal-btn btn-primary btn-large" id="btnFestClaim">CLAIM YOUR FESTIVAL PASS NOW</button>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 4: ARENAS (CAMPUS COMPETITIONS)
-         =================================================================== -->
-    <section class="tab-view" id="view-arenas" data-view="arenas">
-      <div class="view-header">
-        <span class="view-pill">INTERCOLLEGIATE CLASHES</span>
-        <h2 class="view-title">Competition Arenas</h2>
-        <p class="view-subtitle">Enter your college contingent to win official trophies and over $6,000 in cash prizes.</p>
-      </div>
-
-      <div class="arenas-grid">
-        
-        <div class="brutal-card arena-box bg-lime">
-          <div class="arena-tag">ARENA 01</div>
-          <h3 class="arena-title">Rhythm Riot</h3>
-          <p class="arena-type">Western, Street & Hip-Hop Crew Battle</p>
-          <div class="arena-stats">
-            <div><strong>$2,000</strong> CASH PRIZE</div>
-            <div><strong>6-18</strong> CREW SIZE</div>
-          </div>
-          <button class="brutal-btn btn-black btn-full">REGISTER SQUAD</button>
-        </div>
-
-        <div class="brutal-card arena-box bg-coral">
-          <div class="arena-tag">ARENA 02</div>
-          <h3 class="arena-title">Soundclash</h3>
-          <p class="arena-type">Collegiate Battle of the Bands</p>
-          <div class="arena-stats">
-            <div><strong>$2,500</strong> CASH PRIZE</div>
-            <div><strong>3-8</strong> BAND SIZE</div>
-          </div>
-          <button class="brutal-btn btn-black btn-full">ENTER BAND</button>
-        </div>
-
-        <div class="brutal-card arena-box bg-yellow">
-          <div class="arena-tag">ARENA 03</div>
-          <h3 class="arena-title">Vogue Runway</h3>
-          <p class="arena-type">Sustainable & Avant-Garde Fashion</p>
-          <div class="arena-stats">
-            <div><strong>$1,500</strong> CASH PRIZE</div>
-            <div><strong>SOLO & TEAMS</strong></div>
-          </div>
-          <button class="brutal-btn btn-black btn-full">JOIN RUNWAY</button>
-        </div>
-
-        <div class="brutal-card arena-box bg-lavender">
-          <div class="arena-tag">ARENA 04</div>
-          <h3 class="arena-title">Hacksprint</h3>
-          <p class="arena-type">36-Hour Creative Tech & Design Jam</p>
-          <div class="arena-stats">
-            <div><strong>$1,800</strong> CASH PRIZE</div>
-            <div><strong>2-4</strong> MEMBERS</div>
-          </div>
-          <button class="brutal-btn btn-black btn-full">APPLY SPRINT</button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         VIEW 5: DISPATCH (SOCIAL WALL & POLAROID MEMORIES)
-         =================================================================== -->
-    <section class="tab-view" id="view-dispatch" data-view="dispatch">
-      <div class="view-header">
-        <span class="view-pill">MEDIA ARCHIVE & DISPATCH</span>
-        <h2 class="view-title">Backstage Social Wall</h2>
-        <p class="view-subtitle">Unfiltered student moments, late-night festival setups, and direct Instagram drops.</p>
-      </div>
-
-      <div class="dispatch-layout">
-        
-        <!-- Pinned Polaroids -->
-        <div class="polaroid-row">
-          
-          <div class="brutal-card polaroid pol-1">
-            <div class="tape-badge">TAPED</div>
-            <div class="pol-photo ph-1"></div>
-            <div class="pol-caption">Soundcheck at Main Quad • 02:00 AM</div>
-          </div>
-
-          <div class="brutal-card polaroid pol-2">
-            <div class="tape-badge">TAPED</div>
-            <div class="pol-photo ph-2"></div>
-            <div class="pol-caption">Soundclash crowd surge '25</div>
-          </div>
-
-          <div class="brutal-card polaroid pol-3">
-            <div class="tape-badge">TAPED</div>
-            <div class="pol-photo ph-3"></div>
-            <div class="pol-caption">Council production wrap-up</div>
-          </div>
-
-        </div>
-
-        <!-- Social Media Terminal Card -->
-        <div class="brutal-card social-terminal bg-cream">
-          <div class="terminal-top">
-            <span class="term-dot"></span>
-            <span class="term-label">INSTAGRAM LIVE FEED @ELA_CAMPUS</span>
-          </div>
-          <div class="terminal-body">
-            <p class="terminal-message">
-              "First 100 students to present their VIP Admit Pass at the council desk on Friday receive official limited edition festival credentials and bandanas."
-            </p>
-            <div class="terminal-meta">
-              <span>POSTED TODAY 11:30 AM</span>
-              <a href="#" class="term-link">VIEW ON INSTAGRAM ↗</a>
+            <div class="contact-row">
+              <span class="contact-label">Instagram:</span>
+              <span class="contact-val">[@ELA_COLLEGE_OFFICIAL]</span>
             </div>
           </div>
         </div>
 
+        <div class="footer-right">
+          <!-- Official Hand-Stamped Council Stamp Graphic -->
+          <div class="rubber-stamp">
+            <div class="stamp-outer-ring">
+              <div class="stamp-inner-ring">
+                <span class="stamp-text-arc">STUDENT EXECUTIVE BODY</span>
+                <span class="stamp-center-bold">ELA</span>
+                <span class="stamp-sub">[COLLEGE NAME]</span>
+              </div>
+            </div>
+          </div>
+          <span class="stamp-caption">OFFICIALLY CONSTITUTED STUDENT BODY</span>
+        </div>
       </div>
-    </section>
+
+      <div class="copyright-bar">
+        <span>ELA Student Council • [COLLEGE NAME] • Designed with zero-build web standards</span>
+        <a href="#mainContent" class="back-to-top">Back to top ↑</a>
+      </div>
+    </footer>
 
   </main>
-
-  <!-- Interactive Physical VIP Ticket Dispenser Modal -->
-  <aside class="ticket-modal-overlay" id="ticketModal" aria-hidden="true">
-    <div class="brutal-card ticket-sheet">
-      <button class="close-ticket-btn" id="btnCloseTicket" aria-label="Close Ticket">✕</button>
-      
-      <div class="ticket-header-row">
-        <span class="ticket-seal">★ ELA FESTIVAL '26</span>
-        <span class="ticket-id">PASS #88402</span>
-      </div>
-
-      <h2 class="ticket-name">ALL-ACCESS VIP PASS</h2>
-      <p class="ticket-desc">Valid for all 3 days across Main Quad and Amphitheater.</p>
-
-      <div class="ticket-table">
-        <div class="tkt-row">
-          <span>HOLDER:</span>
-          <strong>VERIFIED STUDENT ATTENDEE</strong>
-        </div>
-        <div class="tkt-row">
-          <span>ACCESS:</span>
-          <strong>BACKSTAGE & VIP PIT</strong>
-        </div>
-        <div class="tkt-row">
-          <span>GATE:</span>
-          <strong>NORTH QUAD GATE 02</strong>
-        </div>
-      </div>
-
-      <div class="ticket-perforated">
-        <div class="perf-line"></div>
-      </div>
-
-      <div class="ticket-barcode">||||| | |||| ||| ||||| || |||||| |||</div>
-    </div>
-  </aside>
 
   <script type="module" src="script.js"></script>
 </body>
