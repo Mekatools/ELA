@@ -3,362 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELA Student Council — [COLLEGE NAME]</title>
-  <meta name="description" content="Official student council notice board for [COLLEGE NAME]. Events, announcements, student voice, and team directory." />
+  <title>ELA — College Student Council & Cultural Union</title>
+  <meta name="description" content="Official editorial archive and live bulletin of the ELA Student Council. Events, executive announcements, student initiatives, and collective voice." />
 
-  <!-- Inline SVG Favicon (Warm Risograph Stamp) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23E8512F'/><text x='16' y='22' font-size='16' font-family='sans-serif' font-weight='900' fill='%23F6EEDD' text-anchor='middle'>E</text></svg>" />
+  <!-- Inline Vector Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23121316'/><text x='16' y='23' font-size='18' font-family='sans-serif' font-weight='900' fill='%23E83B1C' text-anchor='middle'>E</text></svg>" />
 
-  <!-- Google Fonts: Fraunces (Expressive Riso Print Headline) + Plus Jakarta Sans (Crystal Clean Body) + Space Mono (Stamps) -->
+  <!-- Strictly Two Fonts: Syne (Display) + Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Pinned Exact Zero-Build CDNs: Smooth Momentum Scroll & Kinetic Engine -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </head>
-<body>
+<body data-theme="alabaster">
 
-  <!-- Background Paper Texture Grain Layer -->
-  <div class="paper-grain" aria-hidden="true"></div>
+  <!-- Subtle Morphing Ambient Mesh (Calm Background Layer) -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="meshGradient" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E83B1C" stop-opacity="0.08" />
+          <stop offset="60%" stop-color="#121316" stop-opacity="0.02" />
+          <stop offset="100%" stop-color="#F5F3ED" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle id="meshBlob" cx="450" cy="350" r="320" fill="url(#meshGradient)" />
+    </svg>
+  </div>
 
-  <!-- Accessible Skip Link -->
-  <a href="#mainContent" class="skip-link">Skip to board content</a>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar: Calm, Plain Labels with One Primary Action -->
-  <header class="board-header">
-    <div class="header-inner">
-      <div class="council-brand">
-        <span class="brand-stamp">ELA</span>
-        <div class="brand-text">
-          <span class="brand-title">STUDENT COUNCIL</span>
-          <span class="brand-sub">[COLLEGE NAME]</span>
-        </div>
-      </div>
+  <!-- Structural Header -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#hero" class="masthead-brand">
+        <span class="brand-monogram">ELA</span>
+        <span class="brand-rule"></span>
+        <span class="brand-title">STUDENT COUNCIL</span>
+      </a>
 
-      <nav class="board-nav" aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="#events" class="nav-link">Events</a></li>
-          <li><a href="#announcements" class="nav-link">Announcements</a></li>
-          <li><a href="#team" class="nav-link">Team</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-          <li><a href="#ideabox" class="nav-cta">Drop an Idea</a></li>
-        </ul>
+      <nav class="masthead-nav" aria-label="Primary navigation">
+        <a href="#events" class="nav-anchor">Events</a>
+        <a href="#announcements" class="nav-anchor">Announcements</a>
+        <a href="#team" class="nav-anchor">Council</a>
+        <a href="#ideas" class="nav-anchor">Idea Registry</a>
+        <a href="#contact" class="nav-btn magnetic-btn">
+          <span class="btn-text">Contact Office</span>
+        </a>
       </nav>
     </div>
   </header>
 
-  <main id="mainContent" class="board-container">
+  <main id="mainContent">
 
     <!-- ===================================================================
-         1. HERO SECTION: WARM, CALM, DIRECT
+         1. HERO POSTER: MONUMENTAL SCALE & KINETIC WORD
          =================================================================== -->
-    <section class="hero-strip" aria-label="Introduction">
-      <div class="hero-badge">OFFICIAL STUDENT BOARD • NOTICE SHEET 2026</div>
-      <h1 class="hero-heading riso-text">
-        The student voice, campus events, and open notices—pinned right here.
-      </h1>
-      <p class="hero-summary">
-        We are the elected ELA Student Council at [COLLEGE NAME]. We coordinate student activities, bring student suggestions to college leadership, and keep our campus community connected.
-      </p>
-    </section>
-
-    <!-- ===================================================================
-         2. OFFICIAL ANNOUNCEMENTS (THE OFFICIAL LAYER: STRAIGHT, HIGH-CONTRAST)
-         =================================================================== -->
-    <section class="board-section official-layer" id="announcements" aria-label="Official Announcements">
-      <div class="section-tag-row">
-        <span class="official-pill">OFFICIAL NOTICES</span>
-        <span class="official-meta">VERIFIED BY COUNCIL & FACULTY</span>
-      </div>
-
-      <div class="official-notice-paper">
-        <div class="paper-header">
-          <div class="notice-title-group">
-            <span class="bulletin-no">BULLETIN REF: [NOTICE-04]</span>
-            <h2 class="notice-main-title">[UPCOMING ACADEMIC & COUNCIL ASSEMBLY]</h2>
-          </div>
-          <span class="notice-date">[POSTED: DATE TBD]</span>
-        </div>
-
-        <div class="notice-body">
-          <p>
-            This section holds verified, dated announcements from college administration and the student council. It is styled with clean lines, high contrast, and zero tilt so that students, teachers, and department heads can read essential notices comfortably on any screen.
-          </p>
-          <ul class="notice-bullet-list">
-            <li><strong>[NOTICE ITEM 1]:</strong> [Add details about upcoming semester schedules, holiday declarations, or student council meetings here].</li>
-            <li><strong>[NOTICE ITEM 2]:</strong> [Add details about open office hours with council faculty advisors here].</li>
-            <li><strong>[NOTICE ITEM 3]:</strong> [Add guidelines for submitting club budget proposals or hall bookings here].</li>
-          </ul>
-        </div>
-
-        <div class="paper-footer">
-          <span>ISSUED BY: ELA EXECUTIVE COUNCIL</span>
-          <span>ATTESTED FOR CAMPUS RECORD</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         3. EVENTS BOARD (THE FUN LAYER: PINNED NOTES, WASHI TAPE, 1 FEST POSTER)
-         =================================================================== -->
-    <section class="board-section fun-layer" id="events" aria-label="Upcoming Events">
-      <div class="section-tag-row">
-        <span class="fun-pill">CAMPUS CALENDAR</span>
-        <span class="fun-hint">PINNED UPCOMING EVENTS</span>
-      </div>
-
-      <div class="events-cork-layout">
+    <section class="section-hero" id="hero">
+      <div class="container hero-container">
         
-        <!-- Pinned Note 1 -->
-        <article class="pinned-note note-yellow tilt-left">
-          <div class="washi-tape"></div>
-          <span class="note-cat">STUDENT WORKSHOP</span>
-          <h3 class="note-title">[WORKSHOP / CLUB MEET]</h3>
-          <p class="note-desc">[Short description of the event: discussion topic, guest speaker, or agenda].</p>
-          <div class="note-meta-row">
-            <span>📅 [DATE: TBD]</span>
-            <span>📍 [VENUE: AUDITORIUM / HALL]</span>
-          </div>
-        </article>
+        <div class="hero-meta-strip">
+          <span class="meta-label">COLLEGIATE UNION BULLETIN</span>
+          <span class="meta-divider"></span>
+          <span class="meta-status">ACTIVE ACADEMIC TERM</span>
+        </div>
 
-        <!-- Pinned Note 2 -->
-        <article class="pinned-note note-cream tilt-right">
-          <div class="pushpin"></div>
-          <span class="note-cat">SPORTS & CULTURE</span>
-          <h3 class="note-title">[INTER-DEPARTMENT CLASH]</h3>
-          <p class="note-desc">[Details regarding sports tryouts, cultural league entries, or squad registrations].</p>
-          <div class="note-meta-row">
-            <span>📅 [DATE: TBD]</span>
-            <span>📍 [CAMPUS GROUNDS]</span>
-          </div>
-        </article>
+        <h1 class="hero-display">
+          <span class="masked-line"><span class="line-inner">WE SHAPE CAMPUS</span></span>
+          <span class="masked-line"><span class="line-inner"><span class="kinetic-focal" id="kineticWord">CULTURE</span> THROUGH</span></span>
+          <span class="masked-line"><span class="line-inner">COLLECTIVE VOICE.</span></span>
+        </h1>
 
-        <!-- Featured Cultural Fest Poster (Gets ONE special riso poster, not the whole site) -->
-        <article class="fest-poster tilt-poster">
-          <div class="poster-badge">ANNUAL FEATURED FESTIVAL</div>
-          <h3 class="poster-title riso-poster-text">[ANNUAL CULTURAL FEST]</h3>
-          <p class="poster-tagline">Three days of stage performances, music showcases, and campus arts.</p>
-          <div class="poster-dates-box">
-            <span>FESTIVAL DATES:</span>
-            <strong>[ADD FEST DATES HERE]</strong>
-          </div>
-          <div class="poster-action">
-            <span class="poster-pill">SCHEDULE RELEASING SOON</span>
-          </div>
-        </article>
-
-        <!-- Pinned Note 3 -->
-        <article class="pinned-note note-blue tilt-left">
-          <div class="washi-tape tape-blue"></div>
-          <span class="note-cat">OPEN INITIATIVE</span>
-          <h3 class="note-title">[CAMPUS VOLUNTEER DRIVE]</h3>
-          <p class="note-desc">[Information for students interested in volunteering with the event logistics or media team].</p>
-          <div class="note-meta-row">
-            <span>📅 [DATE: TBD]</span>
-            <span>📍 [STUDENT CENTER]</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         4. DROP AN IDEA BOX (STUDENT SUGGESTIONS & COMPLAINTS)
-         =================================================================== -->
-    <section class="board-section" id="ideabox" aria-label="Drop an Idea Box">
-      <div class="section-tag-row">
-        <span class="fun-pill">STUDENT VOICE</span>
-        <span class="fun-hint">ANONYMOUS & OPEN SUGGESTIONS</span>
-      </div>
-
-      <div class="idea-box-board">
-        <div class="idea-box-info">
-          <h2 class="idea-box-title">Drop an Idea or Concern</h2>
-          <p class="idea-box-desc">
-            Have a suggestion to improve campus life, an idea for an event, or a general question? Leave a note here. The council reviews student notes during our weekly meetings.
+        <div class="hero-footer-grid">
+          <p class="hero-thesis">
+            The official executive body representing student welfare, collegiate festivals, inter-department dialogue, and university initiatives. Built to advocate, organize, and elevate student life.
           </p>
-          <div class="idea-respect-box">
-            <strong>Respectful Use Notice:</strong>
-            <span>Constructive ideas help everyone. Please keep notes helpful, respectful of faculty and fellow students.</span>
+
+          <div class="hero-action-cluster">
+            <a href="#events" class="hero-cta-primary magnetic-btn">
+              <span class="btn-text">Explore Event Calendar</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <div class="hero-stat-block">
+              <span class="stat-caption">OFFICIAL DESK</span>
+              <span class="stat-value">Student Activity Center</span>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive Suggestion Card Form -->
-        <div class="idea-card-mount">
-          <div class="washi-tape"></div>
-          <form class="idea-form" id="ideaForm">
-            <label for="studentCategory" class="form-label">Category</label>
-            <select id="studentCategory" class="form-select" required>
-              <option value="Campus Improvement">Campus & Facilities</option>
-              <option value="Event Suggestion">Event or Fest Idea</option>
-              <option value="Academic Welfare">Student Welfare</option>
-              <option value="General Query">General Question</option>
-            </select>
+      </div>
+    </section>
 
-            <label for="studentIdeaText" class="form-label">Your Note</label>
-            <textarea id="studentIdeaText" class="form-textarea" rows="4" placeholder="Write your suggestion or message here..." required></textarea>
-
-            <button type="submit" class="brutal-stamp-btn" id="btnDropIdea">
-              <span>PIN NOTE TO BOARD</span>
-            </button>
-          </form>
-
-          <!-- Drop Confirmation Toast / Paper Slip (Appears when submitted) -->
-          <div class="idea-receipt" id="ideaReceipt" aria-live="polite">
-            <span class="receipt-stamp">NOTE PINNED!</span>
-            <p>Thank you! Your suggestion has been added to our board review list.</p>
-          </div>
+    <!-- ===================================================================
+         2. OPPOSING VELOCITY MARQUEES (REACTIVE TO SCROLL SPEED)
+         =================================================================== -->
+    <section class="section-marquees" aria-hidden="true">
+      <div class="marquee-track track-left" id="marqueeLeft">
+        <div class="marquee-content">
+          <span>ANNUAL CULTURAL SHOWCASE</span>
+          <span class="mq-dot">•</span>
+          <span>STUDENT RIGHTS &amp; ADVOCACY</span>
+          <span class="mq-dot">•</span>
+          <span>CAMPUS FESTIVAL ARENAS</span>
+          <span class="mq-dot">•</span>
+          <span>EXECUTIVE SENATE</span>
+          <span class="mq-dot">•</span>
+          <span>ANNUAL CULTURAL SHOWCASE</span>
+          <span class="mq-dot">•</span>
+          <span>STUDENT RIGHTS &amp; ADVOCACY</span>
+          <span class="mq-dot">•</span>
+        </div>
+      </div>
+      <div class="marquee-track track-right" id="marqueeRight">
+        <div class="marquee-content">
+          <span>INTER-COLLEGIATE DIALOGUE</span>
+          <span class="mq-dot">•</span>
+          <span>CREATIVE ARTS FORUM</span>
+          <span class="mq-dot">•</span>
+          <span>LIVE CAMPUS BROADCAST</span>
+          <span class="mq-dot">•</span>
+          <span>STUDENT INITIATIVES FUND</span>
+          <span class="mq-dot">•</span>
+          <span>INTER-COLLEGIATE DIALOGUE</span>
+          <span class="mq-dot">•</span>
+          <span>CREATIVE ARTS FORUM</span>
+          <span class="mq-dot">•</span>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         5. COUNCIL TEAM (MEMBER ID CARDS WITH CLEAR PLACEHOLDERS)
+         3. EVENTS: INTERACTIVE EDITORIAL INDEX LIST
          =================================================================== -->
-    <section class="board-section" id="team" aria-label="Student Council Team">
-      <div class="section-tag-row">
-        <span class="official-pill">EXECUTIVE TEAM</span>
-        <span class="official-meta">COUNCIL LEADERSHIP [YEAR]</span>
-      </div>
-
-      <h2 class="section-title">The Council Representatives</h2>
-      <p class="section-intro">Here to listen, advocate, and organize for our student body. Reach out directly anytime.</p>
-
-      <div class="team-cards-grid">
+    <section class="section-events" id="events">
+      <div class="container">
         
-        <!-- Member 1: President -->
-        <div class="id-card tilt-left" tabindex="0">
-          <div class="paper-clip"></div>
-          <div class="id-photo-well">
-            <div class="id-avatar-placeholder">PHOTO</div>
+        <div class="section-header-editorial">
+          <div class="header-index">01</div>
+          <div class="header-content">
+            <span class="section-subheading">CURATED TIMELINE</span>
+            <h2 class="section-heading">Campus Events &amp; Festivals</h2>
           </div>
-          <span class="id-role">PRESIDENT</span>
-          <h3 class="id-name">[PRESIDENT NAME]</h3>
-          <p class="id-detail">[Department / Year]</p>
-          <div class="id-contact-chip">[contact@college.edu]</div>
-        </div>
-
-        <!-- Member 2: Vice President / General Sec -->
-        <div class="id-card tilt-right" tabindex="0">
-          <div class="paper-clip"></div>
-          <div class="id-photo-well">
-            <div class="id-avatar-placeholder">PHOTO</div>
-          </div>
-          <span class="id-role">VICE PRESIDENT</span>
-          <h3 class="id-name">[VICE PRESIDENT NAME]</h3>
-          <p class="id-detail">[Department / Year]</p>
-          <div class="id-contact-chip">[contact@college.edu]</div>
-        </div>
-
-        <!-- Member 3: Cultural Secretary -->
-        <div class="id-card tilt-left" tabindex="0">
-          <div class="paper-clip"></div>
-          <div class="id-photo-well">
-            <div class="id-avatar-placeholder">PHOTO</div>
-          </div>
-          <span class="id-role">CULTURAL SECRETARY</span>
-          <h3 class="id-name">[CULTURAL SEC NAME]</h3>
-          <p class="id-detail">[Department / Year]</p>
-          <div class="id-contact-chip">[contact@college.edu]</div>
-        </div>
-
-        <!-- Member 4: Media & PR Lead -->
-        <div class="id-card tilt-right" tabindex="0">
-          <div class="paper-clip"></div>
-          <div class="id-photo-well">
-            <div class="id-avatar-placeholder">PHOTO</div>
-          </div>
-          <span class="id-role">MEDIA & SOCIALS</span>
-          <h3 class="id-name">[MEDIA LEAD NAME]</h3>
-          <p class="id-detail">[Department / Year]</p>
-          <div class="id-contact-chip">[@INSTAGRAM_HANDLE]</div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         6. CLUBS & GET INVOLVED (CLEAN ACCESSIBLE LIST)
-         =================================================================== -->
-    <section class="board-section official-layer" id="clubs" aria-label="Clubs and Committees">
-      <div class="section-tag-row">
-        <span class="official-pill">CAMPUS CLUBS</span>
-        <span class="official-meta">AFFILIATED STUDENT BODIES</span>
-      </div>
-
-      <div class="clubs-paper-board">
-        <h2 class="notice-main-title">Student Committees & Working Groups</h2>
-        <p class="clubs-intro">
-          Looking to join an active wing or start a recognized student group? The council supports and funds student initiatives across campus.
-        </p>
-
-        <div class="club-rows">
-          <div class="club-entry">
-            <strong>[CULTURAL & FINE ARTS WING]:</strong>
-            <span>Handles music, theatre, debate, and fine arts showcases.</span>
-          </div>
-          <div class="club-entry">
-            <strong>[MEDIA & BROADCAST WING]:</strong>
-            <span>Photography, social media coverage, graphic design, and council bulletins.</span>
-          </div>
-          <div class="club-entry">
-            <strong>[SPORTS & RECREATION WING]:</strong>
-            <span>Inter-college tournaments, campus leagues, and physical wellness.</span>
-          </div>
-          <div class="club-entry">
-            <strong>[SOCIAL WELFARE & OUTREACH]:</strong>
-            <span>Community drives, peer tutoring, and campus sustainability initiatives.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         7. CONTACT & CLOSING SECTION (THE MEMORABLE RUBBER STAMP FINALE)
-         =================================================================== -->
-    <footer class="board-section contact-footer" id="contact" aria-label="Contact Information">
-      <div class="footer-paper">
-        <div class="footer-left">
-          <span class="official-pill">GET IN TOUCH</span>
-          <h2 class="footer-heading riso-text">Our Doors Are Always Open</h2>
-          <p class="footer-desc">
-            Whether you are a student with a question or a faculty member collaborating on an event, reach out to us directly.
+          <p class="section-summary">
+            A comprehensive calendar of major collegiate gatherings, cultural stages, and student-run conferences scheduled for the current academic session.
           </p>
+        </div>
+
+        <div class="events-index" id="eventsIndex">
           
-          <div class="contact-details-list">
-            <div class="contact-row">
-              <span class="contact-label">Council Room:</span>
-              <span class="contact-val">[STUDENT ACTIVITY CENTER, ROOM 102]</span>
+          <!-- Event 01: Featured Cultural Fest -->
+          <article class="event-row featured-event" data-category="Major Festival">
+            <div class="row-num">01</div>
+            <div class="row-core">
+              <div class="row-badge-line">
+                <span class="event-pill accent-pill">Featured Cultural Festival</span>
+                <span class="event-venue">Main Quadrangle &amp; Amphitheater</span>
+              </div>
+              <h3 class="row-title">Annual Collegiate Spring Carnival</h3>
+              <p class="row-desc">
+                The flagship three-day cultural gathering featuring multi-genre music stages, fine arts exhibitions, inter-college choreography showcases, and collegiate debate tournaments.
+              </p>
             </div>
-            <div class="contact-row">
-              <span class="contact-label">Official Email:</span>
-              <a href="mailto:council@college.edu" class="contact-link">[COUNCIL-EMAIL@COLLEGE.EDU]</a>
+            <div class="row-meta">
+              <span class="meta-date">Date to be announced</span>
+              <span class="meta-state">Schedule in final review</span>
             </div>
-            <div class="contact-row">
-              <span class="contact-label">Instagram:</span>
-              <span class="contact-val">[@ELA_COLLEGE_OFFICIAL]</span>
+          </article>
+
+          <!-- Event 02 -->
+          <article class="event-row" data-category="Student Forum">
+            <div class="row-num">02</div>
+            <div class="row-core">
+              <div class="row-badge-line">
+                <span class="event-pill">Student Senate</span>
+                <span class="event-venue">Central Auditorium</span>
+              </div>
+              <h3 class="row-title">General Council Open Forum</h3>
+              <p class="row-desc">
+                An open assembly for undergraduate and postgraduate students to voice institutional concerns, discuss campus facility proposals, and review council resolutions directly with leadership.
+              </p>
             </div>
-          </div>
+            <div class="row-meta">
+              <span class="meta-date">Date to be announced</span>
+              <span class="meta-state">Open to all students</span>
+            </div>
+          </article>
+
+          <!-- Event 03 -->
+          <article class="event-row" data-category="Arts & Culture">
+            <div class="row-num">03</div>
+            <div class="row-core">
+              <div class="row-badge-line">
+                <span class="event-pill">Creative Showcase</span>
+                <span class="event-venue">Fine Arts Gallery</span>
+              </div>
+              <h3 class="row-title">Inter-Department Creative Colloquium</h3>
+              <p class="row-desc">
+                Exhibiting original student artwork, architectural models, digital media projects, and live acoustic music sessions curated by the creative arts wing.
+              </p>
+            </div>
+            <div class="row-meta">
+              <span class="meta-date">Date to be announced</span>
+              <span class="meta-state">Call for entries upcoming</span>
+            </div>
+          </article>
+
+          <!-- Event 04 -->
+          <article class="event-row" data-category="Athletics">
+            <div class="row-num">04</div>
+            <div class="row-core">
+              <div class="row-badge-line">
+                <span class="event-pill">Sports League</span>
+                <span class="event-venue">University Sports Complex</span>
+              </div>
+              <h3 class="row-title">Inter-Department Athletic Trophy</h3>
+              <p class="row-desc">
+                Annual campus sports tournament spanning football, basketball, badminton, table tennis, and track-and-field events among academic departments.
+              </p>
+            </div>
+            <div class="row-meta">
+              <span class="meta-date">Date to be announced</span>
+              <span class="meta-state">Department team registrations open soon</span>
+            </div>
+          </article>
+
         </div>
 
-        <div class="footer-right">
-          <!-- Official Hand-Stamped Council Stamp Graphic -->
-          <div class="rubber-stamp">
-            <div class="stamp-outer-ring">
-              <div class="stamp-inner-ring">
-                <span class="stamp-text-arc">STUDENT EXECUTIVE BODY</span>
-                <span class="stamp-center-bold">ELA</span>
-                <span class="stamp-sub">[COLLEGE NAME]</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. ANNOUNCEMENTS: CLEAN, HIGH-CONTRAST FOR FACULTY & STUDENTS
+         =================================================================== -->
+    <section class="section-announcements" id="announcements">
+      <div class="container">
+        
+        <div class="section-header-editorial">
+          <div class="header-index">02</div>
+          <div class="header-content">
+            <span class="section-subheading">OFFICIAL COMMUNICATIONS</span>
+            <h2 class="section-heading">Executive Announcements</h2>
+          </div>
+          <p class="section-summary">
+            Verified updates, policy decisions, and academic welfare communications released in conjunction with university administration.
+          </p>
+        </div>
+
+        <div class="announcements-stack">
+          
+          <article class="announcement-sheet">
+            <header class="sheet-header">
+              <div class="sheet-tag-group">
+                <span class="sheet-bulletin-tag">Official Gazette</span>
+                <span class="sheet-date">Current Academic Session</span>
+              </div>
+              <span class="sheet-serial">Circular No. 01</span>
+            </header>
+            <h3 class="sheet-headline">Notice on Academic Calendar Adjustments &amp; Examination Reading Period</h3>
+            <p class="sheet-body">
+              Following discussions with the Academic Senate and faculty deans, the student council has ratified a dedicated reading week prior to end-semester examinations. Extended library hours and 24-hour quiet study spaces in the Student Activity Center will remain active throughout the examination period.
+            </p>
+            <footer class="sheet-footer">
+              <span>Ratified by ELA Executive Council</span>
+              <span>Distribution: University Wide</span>
+            </footer>
+          </article>
+
+          <article class="announcement-sheet">
+            <header class="sheet-header">
+              <div class="sheet-tag-group">
+                <span class="sheet-bulletin-tag">Student Welfare</span>
+                <span class="sheet-date">Current Academic Session</span>
+              </div>
+              <span class="sheet-serial">Circular No. 02</span>
+            </header>
+            <h3 class="sheet-headline">Allocation of Student Initiative Grants for Registered Clubs &amp; Societies</h3>
+            <p class="sheet-body">
+              The council finance committee invites recognized student societies, departmental clubs, and creative collectives to submit operational grant requests for semester programming. All applications must include a detailed line-item expenditure schedule and faculty advisor endorsement.
+            </p>
+            <footer class="sheet-footer">
+              <span>Finance &amp; Welfare Committee</span>
+              <span>Distribution: Registered Societies</span>
+            </footer>
+          </article>
+
+          <article class="announcement-sheet">
+            <header class="sheet-header">
+              <div class="sheet-tag-group">
+                <span class="sheet-bulletin-tag">Campus Logistics</span>
+                <span class="sheet-date">Current Academic Session</span>
+              </div>
+              <span class="sheet-serial">Circular No. 03</span>
+            </header>
+            <h3 class="sheet-headline">Upgrades to Campus Transit &amp; Evening Shuttle Service Routes</h3>
+            <p class="sheet-body">
+              In response to student petitions presented at the last general assembly, evening campus transit shuttle frequencies have been increased. Services connecting the central library, sports complex, and surrounding university residences will now run at 20-minute intervals until 23:30 daily.
+            </p>
+            <footer class="sheet-footer">
+              <span>Campus Infrastructure Liaison</span>
+              <span>Distribution: General Campus</span>
+            </footer>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. COUNCIL TEAM: HORIZONTAL RUNWAY WITH 3D INTERACTIVE CARDS
+         =================================================================== -->
+    <section class="section-team" id="team">
+      <div class="container team-header-container">
+        <div class="section-header-editorial">
+          <div class="header-index">03</div>
+          <div class="header-content">
+            <span class="section-subheading">EXECUTIVE LEADERSHIP</span>
+            <h2 class="section-heading">Student Council Executive</h2>
+          </div>
+          <p class="section-summary">
+            Elected representatives managing academic advocacy, cultural productions, design identity, and general student welfare.
+          </p>
+        </div>
+      </div>
+
+      <!-- Horizontal Pinned Track -->
+      <div class="team-scroll-boundary" id="teamScrollBoundary">
+        <div class="team-track" id="teamTrack">
+          
+          <!-- Card 1: President -->
+          <article class="team-poster-card" data-tilt="card">
+            <div class="card-monogram-box">
+              <span class="monogram-initials">PR</span>
+              <span class="monogram-caption">Executive Office</span>
+            </div>
+            <div class="card-profile-content">
+              <span class="card-role-pill">Council President</span>
+              <h3 class="card-name">President of Council</h3>
+              <p class="card-bio">
+                Head of the student executive board, coordinating university faculty dialogue, institutional representation, and overall council governance.
+              </p>
+              <div class="card-contact-line">
+                <span class="contact-lbl">Official Inquiries:</span>
+                <span class="contact-val">president@council-office.edu</span>
               </div>
             </div>
-          </div>
-          <span class="stamp-caption">OFFICIALLY CONSTITUTED STUDENT BODY</span>
+          </article>
+
+          <!-- Card 2: Cultural Secretary -->
+          <article class="team-poster-card" data-tilt="card">
+            <div class="card-monogram-box">
+              <span class="monogram-initials">CS</span>
+              <span class="monogram-caption">Cultural Wing</span>
+            </div>
+            <div class="card-profile-content">
+              <span class="card-role-pill">Cultural Secretary</span>
+              <h3 class="card-name">Director of Cultural Affairs</h3>
+              <p class="card-bio">
+                Oversees university festival productions, stage management, performing arts societies, and inter-collegiate artistic invitations.
+              </p>
+              <div class="card-contact-line">
+                <span class="contact-lbl">Cultural Wing:</span>
+                <span class="contact-val">culture@council-office.edu</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Creative Director -->
+          <article class="team-poster-card" data-tilt="card">
+            <div class="card-monogram-box">
+              <span class="monogram-initials">CD</span>
+              <span class="monogram-caption">Design &amp; Media</span>
+            </div>
+            <div class="card-profile-content">
+              <span class="card-role-pill">Creative Director</span>
+              <h3 class="card-name">Head of Media &amp; Design</h3>
+              <p class="card-bio">
+                Directs visual brand systems, stage scenography, digital publications, photography archives, and broadcast communications.
+              </p>
+              <div class="card-contact-line">
+                <span class="contact-lbl">Design Studio:</span>
+                <span class="contact-val">media@council-office.edu</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Student Welfare Secretary -->
+          <article class="team-poster-card" data-tilt="card">
+            <div class="card-monogram-box">
+              <span class="monogram-initials">SW</span>
+              <span class="monogram-caption">Welfare &amp; Equity</span>
+            </div>
+            <div class="card-profile-content">
+              <span class="card-role-pill">Welfare Secretary</span>
+              <h3 class="card-name">Head of Student Welfare</h3>
+              <p class="card-bio">
+                Advocates for mental health initiatives, academic grievance arbitration, accessibility accommodations, and residential amenities.
+              </p>
+              <div class="card-contact-line">
+                <span class="contact-lbl">Welfare Desk:</span>
+                <span class="contact-val">welfare@council-office.edu</span>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
+    </section>
 
-      <div class="copyright-bar">
-        <span>ELA Student Council • [COLLEGE NAME] • Designed with zero-build web standards</span>
-        <a href="#mainContent" class="back-to-top">Back to top ↑</a>
+    <!-- ===================================================================
+         6. IDEA REGISTRY: ANIMATED PROPOSAL DESK
+         =================================================================== -->
+    <section class="section-ideas" id="ideas">
+      <div class="container">
+        
+        <div class="ideas-grid">
+          <div class="ideas-col-lead">
+            <div class="section-header-editorial compact">
+              <div class="header-index">04</div>
+              <div class="header-content">
+                <span class="section-subheading">STUDENT ADVOCACY</span>
+                <h2 class="section-heading">Idea &amp; Initiative Registry</h2>
+              </div>
+            </div>
+            <p class="ideas-statement">
+              Every major improvement to campus life began as an idea submitted by a student. Our executive committee reviews every entry during weekly senate meetings.
+            </p>
+            <div class="ideas-guarantee">
+              <strong>Procedural Commitment:</strong>
+              <p>Entries are archived into the official minutes and categorized for administrative review. Respectful, constructive submissions guarantee direct faculty follow-up.</p>
+            </div>
+          </div>
+
+          <div class="ideas-col-interactive">
+            
+            <form class="editorial-form" id="ideaRegistryForm">
+              <div class="form-group">
+                <label for="ideaCategory" class="form-label">Classification Area</label>
+                <select id="ideaCategory" class="form-control" required>
+                  <option value="Campus Facilities & Infrastructure">Campus Facilities &amp; Infrastructure</option>
+                  <option value="Cultural & Festival Programming">Cultural &amp; Festival Programming</option>
+                  <option value="Academic Welfare & Library">Academic Welfare &amp; Library</option>
+                  <option value="Clubs & Society Support">Clubs &amp; Society Support</option>
+                  <option value="General Student Proposal">General Student Proposal</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ideaSummary" class="form-label">Proposal Title</label>
+                <input type="text" id="ideaSummary" class="form-control" placeholder="Short description of your proposal" required />
+              </div>
+
+              <div class="form-group">
+                <label for="ideaDetails" class="form-label">Detailed Context &amp; Objective</label>
+                <textarea id="ideaDetails" class="form-control" rows="4" placeholder="Explain the campus need, suggested implementation, and who benefits..." required></textarea>
+              </div>
+
+              <button type="submit" class="submit-action-btn magnetic-btn" id="btnSubmitIdea">
+                <span class="btn-text">Submit to Senate Docket</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <!-- Dynamic Live Submissions Registry Stream -->
+            <div class="registry-stream" id="registryStream">
+              <span class="stream-title">RECENT SENATE DOCKET ENTRIES</span>
+              <div class="stream-cards" id="streamCards">
+                <div class="registry-card seed-card">
+                  <div class="reg-meta">
+                    <span class="reg-cat">Campus Facilities</span>
+                    <span class="reg-time">Logged for Next Agenda</span>
+                  </div>
+                  <h4 class="reg-title">Expansion of Solar Charging Desks in Quadrangle Garden</h4>
+                  <p class="reg-desc">Proposal to install outdoor weatherproof charging benches near the humanities library quad for study groups.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. CLOSING POSTER & CONTACT
+         =================================================================== -->
+    <footer class="section-footer" id="contact">
+      <div class="container footer-container">
+        
+        <div class="footer-hero-line">
+          <span class="footer-super">REPRESENTATION • TRANSPARENCY • ADVOCACY</span>
+          <h2 class="footer-title">THE CAMPUS COUNCIL</h2>
+        </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <span class="col-heading">Executive Office</span>
+            <p class="col-text">
+              Student Activity Center, Level 2<br />
+              Central Campus Promenade<br />
+              Open Monday – Friday, 10:00 – 17:00
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <span class="col-heading">Official Directory</span>
+            <ul class="col-links">
+              <li><a href="mailto:council@college.edu">council@college.edu</a></li>
+              <li><a href="mailto:welfare@college.edu">welfare@college.edu</a></li>
+              <li><a href="#events">Official Event Calendar</a></li>
+              <li><a href="#announcements">Administrative Circulars</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <span class="col-heading">Institutional Identity</span>
+            <p class="col-text">
+              ELA Student Council operates under the approved constitution of the university senate. Dedicated to democratic advocacy and student flourishing.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-base-row">
+          <span>&copy; ELA Student Council. Zero-build modern web architecture.</span>
+          <a href="#hero" class="back-link">Return to masthead ↑</a>
+        </div>
+
       </div>
     </footer>
 
