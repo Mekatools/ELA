@@ -3,206 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELA — Student Council & Festival Broadcast</title>
+  <title>ELA — College Student Council & Cultural Fest</title>
   
-  <!-- Premium Industrial & Editorial Typography -->
+  <!-- Premium Editorial & Hardware Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-mood="gates">
 
-  <!-- Physical Lamp Housing & Spring-Physics Pull Cord -->
-  <header class="overhead-rig" aria-label="Lamp & Power Rig">
-    <div class="lamp-mount">
-      <div class="ceiling-plate"></div>
-      <div class="lamp-socket">
-        <div class="socket-knurl"></div>
-        <div class="bulb-housing">
-          <div class="filament-glow"></div>
-        </div>
+  <!-- 1. The Solitary Pull-Cord (Only element visible in the dark) -->
+  <div class="solitary-pull-rig" id="pullRig">
+    <canvas id="cordCanvas" class="cord-canvas"></canvas>
+    <div class="pull-handle" id="pullHandle" role="button" tabindex="0" aria-label="Pull cord downward to ignite the festival">
+      <div class="handle-ring"></div>
+      <div class="handle-bell">
+        <div class="handle-ridge"></div>
+        <span class="handle-tag">PULL</span>
       </div>
-    </div>
-
-    <!-- Draggable Cord Canvas -->
-    <div class="cord-container" id="cordContainer">
-      <canvas id="cordCanvas"></canvas>
-      <div class="pull-handle" id="pullHandle" role="button" tabindex="0" aria-label="Pull cord to turn on lights">
-        <div class="handle-ring"></div>
-        <div class="handle-bell">
-          <div class="handle-groove"></div>
-          <span class="handle-label">PULL</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Global Light Cast Overlay (Radial Tungsten Light Beam) -->
-  <div class="light-cone" id="lightCone" aria-hidden="true"></div>
-
-  <!-- Main Tactile Hardware Chassis -->
-  <main class="console-wrapper" id="consoleWrapper">
-    <section class="master-deck" id="masterDeck">
-      
-      <!-- Top Metal Status Bar with Screws and Debossed Branding -->
-      <div class="deck-header">
-        <div class="deck-screw top-left"></div>
-        <div class="deck-screw top-right"></div>
-        
-        <div class="brand-cluster">
-          <span class="brand-sig">STUDENT EXECUTIVE BODY</span>
-          <h1 class="brand-title">ELA<span>CONSOLE-01</span></h1>
-        </div>
-
-        <div class="signal-cluster">
-          <div class="status-indicator">
-            <span class="status-led power-led"></span>
-            <span class="status-label">SYS PWR</span>
-          </div>
-          <div class="status-indicator">
-            <span class="status-led live-led"></span>
-            <span class="status-label">FEST LIVE</span>
-          </div>
-          <div class="status-badge">COLLEGE COUNCIL ARCHIVE</div>
-        </div>
-      </div>
-
-      <!-- Live Broadcast Deck Faceplate -->
-      <div class="deck-surface">
-        
-        <!-- Left Plate: Rotary Festival Frequency Tuner -->
-        <div class="rack-panel tuner-panel">
-          <div class="panel-tag">EVENT TUNER // RF-04</div>
-          
-          <div class="display-well">
-            <div class="lcd-screen" id="tunerDisplay">
-              <div class="lcd-top-bar">
-                <span class="lcd-mode">STATION SCAN</span>
-                <span class="lcd-freq" id="freqIndicator">104.2 MHZ</span>
-              </div>
-              <div class="lcd-main">
-                <span class="lcd-event-code" id="eventCode">FEST-2026</span>
-                <h2 class="lcd-event-name" id="eventName">SPRING CARNIVAL & SOUNDCLASH</h2>
-              </div>
-              <div class="lcd-footer">
-                <span class="lcd-date" id="eventDate">MAR 28 • QUAD STAGE</span>
-                <span class="lcd-status-pill" id="eventStatus">TICKETS LIVE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Rotary Knob with Knurled Rim and Degree Dial -->
-          <div class="dial-mount">
-            <div class="dial-ticks" aria-hidden="true"></div>
-            <div class="knob-chassis" id="rotaryKnob" role="slider" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" tabindex="0">
-              <div class="knob-cap">
-                <div class="knob-indicator"></div>
-              </div>
-            </div>
-            <div class="dial-hint">ROTATE TO SCAN EVENTS</div>
-          </div>
-        </div>
-
-        <!-- Center Plate: Visual Radar & Social Media Stream -->
-        <div class="rack-panel stream-panel">
-          <div class="panel-tag">DIRECT FEED // COUNCIL DESK</div>
-          <div class="crt-screen">
-            <div class="crt-scanline"></div>
-            <div class="crt-content" id="feedContent">
-              <div class="crt-badge">LATEST DISPATCH</div>
-              <p class="crt-headline" id="feedHeadline">Recruitment drive for Cultural Logistics & Stage Production opens this Friday.</p>
-              <div class="crt-meta">
-                <span>POSTED BY ELA MEDIA WING</span>
-                <span>• 2H AGO</span>
-              </div>
-            </div>
-            <!-- Dynamic Oscilloscope Waveform Canvas -->
-            <canvas id="scopeCanvas" class="scope-canvas"></canvas>
-          </div>
-
-          <!-- Quick Action Buttons on Stamped Aluminum -->
-          <div class="button-strip">
-            <button class="tactile-btn" id="btnRecruit">
-              <span class="btn-top">JOIN COUNCIL</span>
-            </button>
-            <button class="tactile-btn" id="btnSchedule">
-              <span class="btn-top">FEST SCHEDULE</span>
-            </button>
-            <button class="tactile-btn accent-orange" id="btnPass">
-              <span class="btn-top">CLAIM PASS</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Plate: Channel Mixer & Master Faders -->
-        <div class="rack-panel mixer-panel">
-          <div class="panel-tag">ENERGY MIXER // LIVE LEVEL</div>
-          
-          <div class="fader-bank">
-            <div class="fader-channel">
-              <span class="fader-tag">HYPE</span>
-              <div class="fader-well">
-                <input type="range" class="tactile-slider" id="sliderHype" min="0" max="100" value="78" />
-              </div>
-              <span class="fader-val" id="valHype">78%</span>
-            </div>
-
-            <div class="fader-channel">
-              <span class="fader-tag">BASS</span>
-              <div class="fader-well">
-                <input type="range" class="tactile-slider" id="sliderBass" min="0" max="100" value="92" />
-              </div>
-              <span class="fader-val" id="valBass">92%</span>
-            </div>
-
-            <div class="fader-channel">
-              <span class="fader-tag">LIGHTS</span>
-              <div class="fader-well">
-                <input type="range" class="tactile-slider" id="sliderLights" min="0" max="100" value="65" />
-              </div>
-              <span class="fader-val" id="valLights">65%</span>
-            </div>
-          </div>
-
-          <!-- Master Kill Switch -->
-          <div class="switch-box">
-            <span class="switch-tag">STAGE POWER</span>
-            <button class="rocker-switch active" id="rockerSwitch" role="switch" aria-checked="true">
-              <span class="rocker-side on">ON</span>
-              <span class="rocker-side off">OFF</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Bottom Chassis Flange with Torx Screws & Mechanical Footing -->
-      <div class="deck-footer">
-        <div class="deck-screw bottom-left"></div>
-        <div class="deck-screw bottom-right"></div>
-        <span class="footer-engraving">MODULAR AUDIO-VISUAL DISPATCH SYSTEM • DESIGNED FOR ELA</span>
-        <span class="footer-serial">SER. NO. ELA-2026-X109</span>
-      </div>
-
-    </section>
-  </main>
-
-  <!-- Mechanical Pass Print Slot (Hidden until triggered) -->
-  <div class="print-tray" id="printTray" aria-hidden="true">
-    <div class="ticket-slip" id="ticketSlip">
-      <div class="ticket-header">
-        <span class="tkt-badge">OFFICIAL VIP ADMIT</span>
-        <span class="tkt-code">#ELA-00421</span>
-      </div>
-      <div class="ticket-body">
-        <div class="tkt-title">SPRING CARNIVAL '26</div>
-        <div class="tkt-meta">STAGE ACCESS • VIP ZONE</div>
-      </div>
-      <div class="ticket-tear">----------------- TEAR HERE -----------------</div>
     </div>
   </div>
+
+  <!-- Ambient Floodlight Glow Layer -->
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+
+  <!-- Main Experience Wrapper (Hidden in darkness until ignited) -->
+  <div class="experience-stage" id="experienceStage">
+    
+    <!-- 2. Overhead Dangling Council Member Passes -->
+    <header class="overhead-rack" aria-label="Council Executive Board">
+      <div class="rack-cable"></div>
+      <div class="dangling-passes">
+        
+        <!-- Member 1: Executive Lead -->
+        <div class="member-pass-mount" style="--sway-delay: 0.1s;">
+          <div class="lanyard-cord"></div>
+          <div class="pass-card">
+            <div class="metal-clip"></div>
+            <div class="pass-header">
+              <span class="pass-role">EXECUTIVE LEAD</span>
+              <span class="pass-tag">01</span>
+            </div>
+            <div class="pass-avatar-well">
+              <div class="avatar-ph avatar-1"></div>
+            </div>
+            <div class="pass-info">
+              <h3 class="pass-name">Aarav Sharma</h3>
+              <p class="pass-meta">Council President</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Member 2: Fest Director -->
+        <div class="member-pass-mount" style="--sway-delay: 0.35s;">
+          <div class="lanyard-cord"></div>
+          <div class="pass-card">
+            <div class="metal-clip"></div>
+            <div class="pass-header">
+              <span class="pass-role">FEST DIRECTOR</span>
+              <span class="pass-tag">02</span>
+            </div>
+            <div class="pass-avatar-well">
+              <div class="avatar-ph avatar-2"></div>
+            </div>
+            <div class="pass-info">
+              <h3 class="pass-name">Diya Sen</h3>
+              <p class="pass-meta">Cultural Secretary</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Member 3: Media & Creative Head -->
+        <div class="member-pass-mount" style="--sway-delay: 0.2s;">
+          <div class="lanyard-cord"></div>
+          <div class="pass-card">
+            <div class="metal-clip"></div>
+            <div class="pass-header">
+              <span class="pass-role">MEDIA & CREATIVE</span>
+              <span class="pass-tag">03</span>
+            </div>
+            <div class="pass-avatar-well">
+              <div class="avatar-ph avatar-3"></div>
+            </div>
+            <div class="pass-info">
+              <h3 class="pass-name">Kabir Mehta</h3>
+              <p class="pass-meta">Creative Director</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Member 4: Logistics & Stage Head -->
+        <div class="member-pass-mount" style="--sway-delay: 0.5s;">
+          <div class="lanyard-cord"></div>
+          <div class="pass-card">
+            <div class="metal-clip"></div>
+            <div class="pass-header">
+              <span class="pass-role">STAGE OPERATIONS</span>
+              <span class="pass-tag">04</span>
+            </div>
+            <div class="pass-avatar-well">
+              <div class="avatar-ph avatar-4"></div>
+            </div>
+            <div class="pass-info">
+              <h3 class="pass-name">Meera Nair</h3>
+              <p class="pass-meta">Production Lead</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 3. The Horizontal Festival Road -->
+    <main class="festival-road" id="festivalRoad">
+      
+      <!-- STOP 1: Festival Gates & Main Stage (Sunset Warmth) -->
+      <section class="road-stop" id="stop-gates" data-stop="gates">
+        <div class="stop-inner">
+          <div class="stop-header">
+            <span class="stop-sub">ANNUAL CULTURAL SHOWCASE</span>
+            <h1 class="stop-title">ELA FESTIVAL 2026</h1>
+            <p class="stop-desc">Three days of unbridled music, high-voltage dance clashes, and nocturnal art on the main college grounds.</p>
+          </div>
+
+          <div class="gates-dashboard">
+            <!-- Countdown Unit -->
+            <div class="tactile-well countdown-box">
+              <span class="well-label">COUNTDOWN TO GATES OPEN</span>
+              <div class="countdown-grid">
+                <div class="time-pod">
+                  <span class="time-digit" id="cntDays">24</span>
+                  <span class="time-unit">DAYS</span>
+                </div>
+                <span class="time-colon">:</span>
+                <div class="time-pod">
+                  <span class="time-digit" id="cntHours">14</span>
+                  <span class="time-unit">HOURS</span>
+                </div>
+                <span class="time-colon">:</span>
+                <div class="time-pod">
+                  <span class="time-digit" id="cntMins">32</span>
+                  <span class="time-unit">MINS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Headliner Roster -->
+            <div class="tactile-well headliner-box">
+              <span class="well-label">MAIN STAGE HEADLINERS</span>
+              <div class="headliner-list">
+                <div class="headliner-item">
+                  <span class="hl-badge">DAY 01</span>
+                  <span class="hl-name">The Bombay Acoustic Project</span>
+                </div>
+                <div class="headliner-item">
+                  <span class="hl-badge">DAY 02</span>
+                  <span class="hl-name">Hyphenate Collective [DJ Set]</span>
+                </div>
+                <div class="headliner-item">
+                  <span class="hl-badge">DAY 03</span>
+                  <span class="hl-name">Campus Rock Battle Finals</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-dock">
+            <button class="tactile-action-btn primary" id="btnClaimPass">
+              <span class="btn-face">CLAIM FESTIVAL VIP PASS</span>
+            </button>
+            <button class="tactile-action-btn secondary" id="btnExploreLineup">
+              <span class="btn-face">VIEW FULL SCHEDULE</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOP 2: Cultural Competitions (Twilight Indigo & Electric Neon) -->
+      <section class="road-stop" id="stop-competitions" data-stop="competitions">
+        <div class="stop-inner">
+          <div class="stop-header">
+            <span class="stop-sub">ARENAS & REGISTRATIONS</span>
+            <h2 class="stop-title">CAMPUS CLASHES</h2>
+            <p class="stop-desc">Over $6,000 in prizes across four official competitive battlegrounds. Register your college squad.</p>
+          </div>
+
+          <div class="competition-grid">
+            
+            <div class="comp-card">
+              <div class="comp-tag">STAGE 01</div>
+              <h3 class="comp-name">Rhythm Riot</h3>
+              <p class="comp-type">Western & Street Dance Crew Battle</p>
+              <div class="comp-meta">
+                <span>PRIZE: $2,000</span>
+                <span>TEAMS: 8 LEFT</span>
+              </div>
+              <button class="comp-btn">REGISTER CREW</button>
+            </div>
+
+            <div class="comp-card">
+              <div class="comp-tag">STAGE 02</div>
+              <h3 class="comp-name">Soundclash</h3>
+              <p class="comp-type">National Collegiate Battle of the Bands</p>
+              <div class="comp-meta">
+                <span>PRIZE: $2,500</span>
+                <span>TEAMS: 4 LEFT</span>
+              </div>
+              <button class="comp-btn">ENTER BAND</button>
+            </div>
+
+            <div class="comp-card">
+              <div class="comp-tag">STAGE 03</div>
+              <h3 class="comp-name">Vogue Runway</h3>
+              <p class="comp-type">Sustainable High-Fashion Walk</p>
+              <div class="comp-meta">
+                <span>PRIZE: $1,200</span>
+                <span>SOLO & TEAMS</span>
+              </div>
+              <button class="comp-btn">JOIN RUNWAY</button>
+            </div>
+
+            <div class="comp-card">
+              <div class="comp-tag">STAGE 04</div>
+              <h3 class="comp-name">Hacksprint</h3>
+              <p class="comp-type">36-Hour Creative Tech & Design Jam</p>
+              <div class="comp-meta">
+                <span>PRIZE: $1,800</span>
+                <span>OPEN REG</span>
+              </div>
+              <button class="comp-btn">APPLY SPRINT</button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STOP 3: Media Wing & Darkroom (Warm Tungsten Amber & Charcoal) -->
+      <section class="road-stop" id="stop-media" data-stop="media">
+        <div class="stop-inner">
+          <div class="stop-header">
+            <span class="stop-sub">MEDIA WING DISPATCH</span>
+            <h2 class="stop-title">BACKSTAGE ARCHIVE</h2>
+            <p class="stop-desc">Captured on film. Unfiltered student moments, late-night festival setups, and live campus drops.</p>
+          </div>
+
+          <div class="darkroom-corkboard">
+            
+            <!-- Polaroid 1 -->
+            <div class="polaroid-photo pol-1">
+              <div class="tape-strip"></div>
+              <div class="photo-paper photo-bg-1"></div>
+              <div class="polaroid-caption">Soundcheck at 02:00 AM • Main Stage</div>
+            </div>
+
+            <!-- Polaroid 2 -->
+            <div class="polaroid-photo pol-2">
+              <div class="tape-strip"></div>
+              <div class="photo-paper photo-bg-2"></div>
+              <div class="polaroid-caption">Crowd surge during Soundclash '25</div>
+            </div>
+
+            <!-- Polaroid 3 -->
+            <div class="polaroid-photo pol-3">
+              <div class="tape-strip"></div>
+              <div class="photo-paper photo-bg-3"></div>
+              <div class="polaroid-caption">ELA Production Crew after wrap-up</div>
+            </div>
+
+            <!-- Live Instagram / Social Terminal Card -->
+            <div class="dispatch-terminal">
+              <div class="terminal-bar">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+                <span class="terminal-title">INSTAGRAM FEED DIRECT</span>
+              </div>
+              <div class="terminal-body">
+                <p class="term-text">"Official merchandise drops at the central kiosk tomorrow 10 AM. First 100 students receive festival lanyard credentials."</p>
+                <div class="term-footer">
+                  <span class="term-author">POSTED BY @ELA_CAMPUS</span>
+                  <a href="#" class="term-link">OPEN POST →</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- STOP 4: Council Command & Recruitment (Obsidian & Mint Cyan) -->
+      <section class="road-stop" id="stop-command" data-stop="command">
+        <div class="stop-inner">
+          <div class="stop-header">
+            <span class="stop-sub">STUDENT EXECUTIVE WING</span>
+            <h2 class="stop-title">JOIN THE COUNCIL</h2>
+            <p class="stop-desc">We run the stages, design the campaigns, and represent the student body. Stand with us for the 2026–2027 term.</p>
+          </div>
+
+          <div class="command-dashboard">
+            
+            <div class="council-recruitment-card">
+              <div class="card-crest">
+                <div class="crest-emblem">ELA</div>
+                <div class="crest-text">OFFICIAL STUDENT COUNCIL PORTFOLIOS</div>
+              </div>
+              <div class="roles-strip">
+                <span class="role-chip">Stage Production</span>
+                <span class="role-chip">Visual Design & Brand</span>
+                <span class="role-chip">Social Media & PR</span>
+                <span class="role-chip">Artist Hospitality</span>
+                <span class="role-chip">Finance & Sponsorship</span>
+              </div>
+              <button class="tactile-action-btn primary full-width" id="btnApplyCrew">
+                <span class="btn-face">SUBMIT RECRUITMENT APPLICATION</span>
+              </button>
+            </div>
+
+            <div class="contact-box">
+              <span class="well-label">CAMPUS HEADQUARTERS</span>
+              <p class="contact-address">Student Activity Center, Room 302<br>Central University Campus</p>
+              <div class="contact-links">
+                <a href="#" class="contact-item">Instagram: @ela.campus</a>
+                <a href="#" class="contact-item">Council Desk: council@ela-campus.edu</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. Tactile Road Milestone Navigation Strip -->
+    <nav class="road-nav-track" aria-label="Festival Road Navigation">
+      <div class="track-line">
+        <div class="track-progress" id="trackProgress"></div>
+      </div>
+      <div class="milestone-buttons">
+        <button class="milestone-btn active" data-target="gates">
+          <span class="ms-dot"></span>
+          <span class="ms-name">01 GATES & STAGE</span>
+        </button>
+        <button class="milestone-btn" data-target="competitions">
+          <span class="ms-dot"></span>
+          <span class="ms-name">02 COMPETITIONS</span>
+        </button>
+        <button class="milestone-btn" data-target="media">
+          <span class="ms-dot"></span>
+          <span class="ms-name">03 MEDIA WING</span>
+        </button>
+        <button class="milestone-btn" data-target="command">
+          <span class="ms-dot"></span>
+          <span class="ms-name">04 COUNCIL HQ</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Physical Ejected Pass Slip -->
+  <aside class="ticket-dispenser-tray" id="ticketTray" aria-hidden="true">
+    <div class="physical-ticket">
+      <div class="ticket-cutout left"></div>
+      <div class="ticket-cutout right"></div>
+      <div class="ticket-header">
+        <span class="tkt-brand">ELA FESTIVAL '26</span>
+        <span class="tkt-status">OFFICIAL VIP ADMIT</span>
+      </div>
+      <div class="ticket-main">
+        <div class="tkt-pass-name">ALL-ACCESS BACKSTAGE PASS</div>
+        <div class="tkt-holder">ADMIT: STUDENT ATTENDEE</div>
+      </div>
+      <div class="ticket-meta-row">
+        <span>GATE: QUADRANGLE NORTH</span>
+        <span>ID: #ELA-88402</span>
+      </div>
+      <div class="ticket-barcode">||||| | |||| ||| ||||| || |||||| |||</div>
+    </div>
+  </aside>
 
   <script type="module" src="script.js"></script>
 </body>
