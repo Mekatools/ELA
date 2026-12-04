@@ -1,30 +1,36 @@
 /* ==========================================================================
-   ELA FESTIVAL & COUNCIL — NEO-BRUTALISM + BENTO GRID DESIGN SYSTEM
+   ELA STUDENT COUNCIL — SCRAPBOOK NOTICE BOARD & RISOGRAPH DESIGN SYSTEM
    ========================================================================== */
 
 :root {
-  /* Color Tokens */
-  --bg-canvas: #FAF7F0;
-  --ink-black: #000000;
-  --pure-white: #FFFFFF;
-  
-  --color-yellow: #FFE500;
-  --color-lime: #B6F000;
-  --color-coral: #FF5A36;
-  --color-lavender: #D8B4FE;
-  --color-cyan: #5EEAD4;
-  --color-cream: #FFFDF9;
+  /* 85% Calm Base: Archival Cream Paper & Deep Ink */
+  --color-paper: #F6EEDD;
+  --color-paper-sheet: #FFFDF9;
+  --color-paper-card: #FAF4E8;
+  --color-ink: #1B1B1F;
+  --color-ink-muted: #595861;
+  --color-ink-faint: #92909C;
 
-  /* Neo-Brutalist Hard Shadows */
-  --border-thick: 3px solid #000000;
-  --border-medium: 2.5px solid #000000;
-  --shadow-hard: 5px 5px 0px #000000;
-  --shadow-hard-hover: 7px 7px 0px #000000;
-  --shadow-hard-active: 2px 2px 0px #000000;
+  /* 15% Vivid Risograph Accent Ink Colors */
+  --color-riso-red: #E8512F;
+  --color-riso-red-soft: #F9E2DC;
+  --color-riso-blue: #1F3A93;
+  --color-riso-blue-soft: #E1E7F8;
+  --color-washi-gold: #F2B84B;
+  --color-washi-gold-soft: #FCF1D9;
+
+  /* Tactile Borders & Neubrutalist Touches */
+  --border-thick: 2.5px solid var(--color-ink);
+  --border-thin: 1.5px solid var(--color-ink);
+  --border-dashed: 2px dashed rgba(27, 27, 31, 0.25);
+  
+  --shadow-hard: 4px 4px 0px var(--color-ink);
+  --shadow-hard-hover: 6px 6px 0px var(--color-ink);
+  --shadow-paper: 0 4px 12px rgba(27, 27, 31, 0.08);
 
   /* Typography */
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', monospace;
 }
 
@@ -36,939 +42,947 @@
   -webkit-font-smoothing: antialiased;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: var(--bg-canvas);
-  color: var(--ink-black);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.6;
+  position: relative;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+}
+
+/* Subtle SVG Paper Texture */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Accessible Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 16px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 8px 16px;
+  z-index: 1000;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 16px;
 }
 
 /* ==========================================================================
-   1. TOP NAVIGATION BAR (LEAN TABS ON TOP RIGHT)
+   1. NAVIGATION BAR (CALM, PLAIN LABELS, ONE CLEAR CTA)
    ========================================================================== */
 
-.brutal-header {
+.board-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg-canvas);
+  background-color: rgba(246, 238, 221, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: var(--border-thick);
   padding: 14px 24px;
 }
 
 .header-inner {
-  max-width: 1200px;
+  max-width: 1140px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.brand-badge {
-  display: inline-flex;
+.council-brand {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--color-yellow);
+  gap: 12px;
+}
+
+.brand-stamp {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  background-color: var(--color-riso-red);
+  color: var(--color-paper);
+  padding: 4px 10px;
   border: var(--border-thick);
-  box-shadow: var(--shadow-hard);
-  padding: 8px 14px;
-  text-decoration: none;
-  color: var(--ink-black);
-  font-family: var(--font-display);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.brand-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 800;
-  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: var(--color-ink);
+}
+
+.brand-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-ink-muted);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: 6px 4px;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-riso-red);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-riso-blue);
+  outline-offset: 4px;
+}
+
+/* Primary Action Stamp */
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background-color: var(--color-washi-gold);
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0 var(--color-ink);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.brand-badge:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-hover);
-}
-
-.brand-star {
-  font-size: 14px;
-}
-
-.brand-tag {
-  background: var(--ink-black);
-  color: var(--color-yellow);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  padding: 2px 6px;
-  border-radius: 2px;
-}
-
-/* Tabs Navigation on Right */
-.tabs-nav {
-  display: flex;
-  gap: 10px;
-}
-
-.tab-btn {
-  background: var(--pure-white);
-  border: var(--border-thick);
-  box-shadow: 4px 4px 0px #000000;
-  padding: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: var(--ink-black);
-  cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
-}
-
-.tab-btn:hover {
+.nav-cta:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #000000;
-  background: var(--color-lime);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
-.tab-btn:active {
+.nav-cta:active {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #000000;
-}
-
-/* Active Tab: Slapped Down with Yellow Fill */
-.tab-btn.active {
-  background: var(--color-yellow);
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-hard-active);
+  box-shadow: 1px 1px 0 var(--color-ink);
 }
 
 /* ==========================================================================
-   2. SINGLE VIEW STAGE & ZERO-SCROLL TAB SWAPPING
+   2. MAIN BOARD LAYOUT & HERO
    ========================================================================== */
 
-.views-stage {
-  flex: 1;
-  max-width: 1200px;
-  width: 100%;
+.board-container {
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 32px 24px 60px;
+  padding: 40px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
 }
 
-/* Tab Views Hidden by Default */
-.tab-view {
-  display: none;
+.hero-strip {
+  padding: 24px 0 10px;
 }
 
-/* Active Tab View Pops Instantly into the Frame */
-.tab-view.active {
-  display: block;
-  animation: tabPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes tabPop {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.995);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Common Section Heading for Views */
-.view-header {
-  margin-bottom: 28px;
-}
-
-.view-pill {
+.hero-badge {
   display: inline-block;
-  background: var(--color-lime);
-  border: var(--border-medium);
-  box-shadow: 3px 3px 0px #000000;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 4px 10px;
-  margin-bottom: 10px;
-}
-
-.view-title {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.view-subtitle {
-  font-size: 15px;
-  font-weight: 600;
-  color: #4A4A4A;
-  max-width: 680px;
-  margin-top: 4px;
-}
-
-/* ==========================================================================
-   3. NEO-BRUTALIST BUTTONS & CARDS
-   ========================================================================== */
-
-.brutal-card {
-  background: var(--pure-white);
-  border: var(--border-thick);
-  box-shadow: var(--shadow-hard);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.brutal-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-hover);
-}
-
-.brutal-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: var(--border-thick);
-  box-shadow: var(--shadow-hard);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  padding: 12px 22px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
-}
-
-.brutal-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-hard-hover);
-}
-
-.brutal-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: var(--shadow-hard-active);
-}
-
-.btn-primary {
-  background: var(--color-coral);
-  color: var(--pure-white);
-}
-
-.btn-ghost {
-  background: var(--pure-white);
-  color: var(--ink-black);
-}
-
-.btn-black {
-  background: var(--ink-black);
-  color: var(--pure-white);
-}
-
-.btn-small {
-  padding: 7px 12px;
-  font-size: 9.5px;
-  background: var(--pure-white);
-}
-
-.btn-large {
-  padding: 18px 36px;
-  font-size: 14px;
-}
-
-.btn-full {
-  width: 100%;
-}
-
-/* Background Color Helpers */
-.bg-yellow { background-color: var(--color-yellow) !important; }
-.bg-lime { background-color: var(--color-lime) !important; }
-.bg-coral { background-color: var(--color-coral) !important; color: #FFF; }
-.bg-lavender { background-color: var(--color-lavender) !important; }
-.bg-cream { background-color: var(--color-cream) !important; }
-
-/* ==========================================================================
-   4. BENTO GRID (VIEW 1: OVERVIEW)
-   ========================================================================== */
-
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.bento-tile {
-  background: var(--pure-white);
-  border: var(--border-thick);
-  box-shadow: var(--shadow-hard);
-  padding: 24px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Tile 1: Hero Billboard (Spans 2 cols, 2 rows) */
-.tile-hero {
-  grid-column: span 2;
-  grid-row: span 2;
-  background: var(--color-yellow);
-  justify-content: space-between;
-}
-
-.tile-sticker {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--ink-black);
-  color: var(--pure-white);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
+  color: var(--color-riso-blue);
+  background: var(--color-riso-blue-soft);
+  border: var(--border-thin);
   padding: 4px 10px;
-  transform: rotate(-2deg);
   margin-bottom: 16px;
 }
 
-.hero-headline {
-  font-family: var(--font-display);
-  font-size: 42px;
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: 46px;
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -1px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  max-width: 900px;
 }
 
-.hero-subtext {
-  font-size: 15px;
-  font-weight: 600;
-  margin-top: 14px;
-  line-height: 1.45;
+/* Subtle Risograph Misregistered Print Effect */
+.riso-text {
+  color: var(--color-ink);
+  text-shadow: 1px 1px 0 rgba(232, 81, 47, 0.3), -0.7px -0.7px 0 rgba(31, 58, 147, 0.2);
 }
 
-.marquee-strip {
-  margin: 20px -24px;
-  background: var(--ink-black);
-  color: var(--color-lime);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 7px 0;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: inline-block;
-  animation: marqueeLoop 18s linear infinite;
-}
-
-@keyframes marqueeLoop {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.hero-btn-row {
-  display: flex;
-  gap: 12px;
-}
-
-/* Tile 2: Countdown (Lime) */
-.tile-countdown {
-  background: var(--color-lime);
-  justify-content: space-between;
-}
-
-.tile-header-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--color-coral);
-  border: 1.5px solid #000;
-}
-
-.tile-tag {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-.countdown-digits {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  margin: 8px 0;
-}
-
-.digit-chunk {
-  text-align: center;
-}
-
-.chunk-val {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1;
-  display: block;
-}
-
-.chunk-lbl {
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  margin-top: 3px;
-  display: block;
-}
-
-.chunk-sep {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.tile-footnote {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-}
-
-/* Tile 3: Headliner (Electric Coral) */
-.tile-headliner {
-  background: var(--color-coral);
-  color: var(--pure-white);
-  justify-content: space-between;
-}
-
-.hl-badge {
-  background: var(--ink-black);
-  color: var(--color-yellow);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  padding: 3px 6px;
-  display: inline-block;
-  margin-bottom: 8px;
-}
-
-.hl-title {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.hl-desc {
-  font-size: 11px;
-  margin-top: 4px;
-  opacity: 0.9;
-}
-
-/* Tile 4: Council Peek */
-.tile-council-peek {
-  background: var(--pure-white);
-  justify-content: space-between;
-}
-
-.avatar-stack {
-  display: flex;
-  margin-bottom: 10px;
-}
-
-.avatar-bubble {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 2px solid #000;
-  margin-right: -10px;
-  background-size: cover;
-}
-
-.av-1 { background-color: var(--color-coral); }
-.av-2 { background-color: var(--color-lime); }
-.av-3 { background-color: var(--color-yellow); }
-.av-4 { background-color: var(--color-lavender); }
-
-.peek-title {
-  font-family: var(--font-display);
+.hero-summary {
   font-size: 18px;
-  font-weight: 800;
-}
-
-.peek-desc {
-  font-size: 11px;
-  font-weight: 600;
-  color: #555;
-  margin-top: 2px;
-}
-
-/* Tile 5: Dispatch Peek */
-.tile-dispatch-peek {
-  background: var(--color-lavender);
-  justify-content: space-between;
-}
-
-.dispatch-quote {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.dispatch-sender {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  margin-top: 8px;
-}
-
-/* Tile 6: Arenas Banner (Spans 2 cols) */
-.tile-arenas-banner {
-  grid-column: span 2;
-  background: var(--color-cyan);
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.banner-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.banner-desc {
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 4px;
-}
-
-/* ==========================================================================
-   5. VIEW 2: COUNCIL
-   ========================================================================== */
-
-.council-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.member-box {
-  padding: 24px 20px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.card-pin {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-size: 14px;
-}
-
-.member-avatar {
-  width: 90px;
-  height: 90px;
-  border: var(--border-thick);
-  border-radius: 50%;
-  margin-bottom: 14px;
-  box-shadow: 3px 3px 0px #000;
-}
-
-.member-role {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  background: var(--ink-black);
-  color: var(--pure-white);
-  padding: 2px 8px;
-  margin-bottom: 6px;
-}
-
-.member-name {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.member-bio {
-  font-size: 11px;
-  font-weight: 600;
-  margin-top: 4px;
-  line-height: 1.35;
-}
-
-.member-social {
-  margin-top: auto;
-  padding-top: 16px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-}
-
-.recruitment-strip {
-  margin-top: 28px;
-  padding: 28px 32px;
-  background: var(--color-lime);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.recruit-badge {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  background: var(--ink-black);
-  color: var(--color-lime);
-  padding: 2px 8px;
-}
-
-.recruit-title {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 800;
-  margin-top: 4px;
-}
-
-.recruit-desc {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   6. VIEW 3: FESTIVAL
-   ========================================================================== */
-
-.schedule-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.schedule-card {
-  padding: 24px;
-}
-
-.sched-day-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  background: var(--color-yellow);
-  border: var(--border-medium);
-  padding: 3px 8px;
-  display: inline-block;
-  margin-bottom: 12px;
-}
-
-.sched-stage {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 800;
-  margin-bottom: 16px;
-}
-
-.sched-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.sched-list li {
-  font-size: 12px;
-  line-height: 1.4;
-  border-bottom: 1px dashed #DDD;
-  padding-bottom: 8px;
-}
-
-.sched-list span {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-coral);
-  display: block;
-  font-size: 10px;
-}
-
-.fest-action-box {
-  margin-top: 32px;
-  text-align: center;
-}
-
-/* ==========================================================================
-   7. VIEW 4: ARENAS
-   ========================================================================== */
-
-.arenas-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.arena-box {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-}
-
-.arena-tag {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.arena-title {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.arena-type {
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 4px;
-  line-height: 1.4;
-}
-
-.arena-stats {
-  margin-top: auto;
-  padding: 16px 0;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
+  color: var(--color-ink-muted);
+  max-width: 760px;
+  margin-top: 16px;
   line-height: 1.6;
 }
 
+/* Section Header Badges */
+.section-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.official-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 3px 8px;
+  letter-spacing: 0.5px;
+}
+
+.official-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.fun-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--color-riso-red);
+  color: var(--color-paper);
+  padding: 3px 8px;
+  letter-spacing: 0.5px;
+}
+
+.fun-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.section-intro {
+  font-size: 16px;
+  color: var(--color-ink-muted);
+  max-width: 650px;
+  margin-bottom: 24px;
+}
+
 /* ==========================================================================
-   8. VIEW 5: DISPATCH
+   3. OFFICIAL LAYER (CRISP, UNTILTED, HIGH-CONTRAST FOR TEACHERS & STUDENTS)
    ========================================================================== */
 
-.dispatch-layout {
+.official-layer {
+  position: relative;
+}
+
+.official-notice-paper {
+  background: var(--color-paper-sheet);
+  border: var(--border-thick);
+  box-shadow: 5px 5px 0px rgba(27, 27, 31, 0.85);
+  padding: 36px 40px;
+}
+
+.paper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--color-ink);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bulletin-no {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-riso-blue);
+  margin-bottom: 4px;
+}
+
+.notice-main-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.notice-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--color-paper);
+  border: var(--border-thin);
+  padding: 4px 10px;
+}
+
+.notice-body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+.notice-bullet-list {
+  list-style: none;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.notice-bullet-list li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.notice-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-riso-red);
+}
+
+.paper-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: var(--border-dashed);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================================
+   4. FUN LAYER (PINNED EVENTS, WASHI TAPE, 1 FEST POSTER)
+   ========================================================================== */
+
+.events-cork-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 28px;
 }
 
-.polaroid-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.polaroid {
-  padding: 12px 12px 24px;
-  background: var(--pure-white);
+/* Sticky Pinned Notes */
+.pinned-note {
+  padding: 28px 22px 20px;
   position: relative;
-  text-align: center;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.pol-1 { transform: rotate(-2deg); }
-.pol-2 { transform: rotate(1.5deg); }
-.pol-3 { transform: rotate(-1.5deg); }
+.pinned-note:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 6px 8px 0 var(--color-ink);
+}
 
-.tape-badge {
+.note-yellow { background: var(--color-washi-gold-soft); }
+.note-cream { background: var(--color-paper-sheet); }
+.note-blue { background: var(--color-riso-blue-soft); }
+
+.tilt-left { transform: rotate(-1.5deg); }
+.tilt-right { transform: rotate(1.2deg); }
+.tilt-poster { transform: rotate(-0.8deg); }
+
+/* Handmade Washi Tape & Pushpins */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 90px;
+  height: 22px;
+  background: rgba(242, 184, 75, 0.7);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tape-blue {
+  background: rgba(31, 58, 147, 0.2);
+}
+
+.pushpin {
   position: absolute;
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 230, 0, 0.85);
-  border: 1.5px solid #000;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-riso-red);
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.note-cat {
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
-  padding: 2px 10px;
+  color: var(--color-riso-blue);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
 }
 
-.pol-photo {
-  width: 100%;
-  height: 180px;
-  border: var(--border-medium);
-  background-size: cover;
-  background-position: center;
-}
-
-.ph-1 { background-color: var(--color-coral); }
-.ph-2 { background-color: var(--color-cyan); }
-.ph-3 { background-color: var(--color-lime); }
-
-.pol-caption {
-  font-family: var(--font-mono);
-  font-size: 10px;
+.note-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
   font-weight: 700;
-  margin-top: 12px;
+  line-height: 1.25;
 }
 
-.social-terminal {
-  padding: 28px;
+.note-desc {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  margin-top: 8px;
+  line-height: 1.45;
 }
 
-.terminal-top {
+.note-meta-row {
+  margin-top: auto;
+  padding-top: 18px;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* Featured Fest Poster (Single prominent riso poster) */
+.fest-poster {
+  grid-column: span 1;
+  background: var(--color-riso-red);
+  color: var(--color-paper);
+  border: var(--border-thick);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.fest-poster:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+}
+
+.poster-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 3px 8px;
+  display: inline-block;
+  align-self: flex-start;
   margin-bottom: 14px;
 }
 
-.term-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #10B981;
-  border: 1.5px solid #000;
+.poster-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
-.term-label {
+.riso-poster-text {
+  text-shadow: 1.5px 1.5px 0 rgba(27, 27, 31, 0.4);
+}
+
+.poster-tagline {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.95;
+}
+
+.poster-dates-box {
+  margin: 20px 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--border-thin);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+}
+
+.poster-dates-box span {
+  display: block;
+  font-size: 9px;
+  color: var(--color-ink-muted);
+}
+
+.poster-dates-box strong {
+  display: block;
+  font-size: 13px;
+}
+
+.poster-pill {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
+  background: var(--color-washi-gold);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
+  padding: 5px 10px;
+  display: inline-block;
 }
 
-.terminal-message {
+/* ==========================================================================
+   5. DROP AN IDEA BOX
+   ========================================================================== */
+
+.idea-box-board {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.idea-box-title {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.idea-box-desc {
   font-size: 16px;
-  font-weight: 700;
+  color: var(--color-ink-muted);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.idea-respect-box {
+  margin-top: 20px;
+  background: var(--color-paper-card);
+  border-left: 4px solid var(--color-riso-blue);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--color-ink);
   line-height: 1.5;
 }
 
-.terminal-meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 16px;
+.idea-respect-box strong {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.idea-card-mount {
+  background: var(--color-paper-sheet);
+  border: var(--border-thick);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  padding: 30px 24px;
+  position: relative;
+}
+
+.idea-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
 }
 
-.term-link {
-  color: var(--ink-black);
+.form-select, .form-textarea {
+  width: 100%;
+  background: var(--color-paper);
+  border: var(--border-thin);
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-ink);
+  border-radius: 0;
+}
+
+.form-select:focus, .form-textarea:focus {
+  outline: 2px solid var(--color-riso-blue);
+  background: #FFF;
+}
+
+.brutal-stamp-btn {
+  margin-top: 6px;
+  background: var(--color-riso-blue);
+  color: var(--color-paper);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-stamp-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+
+.brutal-stamp-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+.idea-receipt {
+  display: none;
+  margin-top: 18px;
+  background: var(--color-washi-gold-soft);
+  border: var(--border-thin);
+  padding: 14px;
+}
+
+.idea-receipt.show {
+  display: block;
+  animation: receiptDrop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes receiptDrop {
+  0% { transform: translateY(-8px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.receipt-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-washi-gold);
+  padding: 2px 6px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   6. COUNCIL TEAM (MEMBER ID CARDS)
+   ========================================================================== */
+
+.team-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.id-card {
+  background: var(--color-paper-sheet);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  padding: 26px 18px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: default;
+}
+
+.id-card:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 6px 7px 0 var(--color-ink);
+}
+
+.paper-clip {
+  position: absolute;
+  top: -12px;
+  width: 14px;
+  height: 28px;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+
+.id-photo-well {
+  width: 90px;
+  height: 90px;
+  background: var(--color-paper);
+  border: var(--border-thin);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.id-avatar-placeholder {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-ink-faint);
+  font-weight: 700;
+}
+
+.id-role {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 2px 6px;
+  margin-bottom: 8px;
+}
+
+.id-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.id-detail {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  margin-top: 4px;
+}
+
+.id-contact-chip {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-riso-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7. CLUBS & COMMITTEES
+   ========================================================================== */
+
+.clubs-paper-board {
+  background: var(--color-paper-sheet);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  padding: 36px 40px;
+}
+
+.clubs-intro {
+  font-size: 16px;
+  color: var(--color-ink-muted);
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.club-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.club-entry {
+  padding: 12px 16px;
+  background: var(--color-paper);
+  border-left: 3px solid var(--color-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.club-entry strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   8. CONTACT & MEMORABLE CLOSING SECTION
+   ========================================================================== */
+
+.footer-paper {
+  background: var(--color-paper-sheet);
+  border: var(--border-thick);
+  box-shadow: 5px 5px 0 var(--color-ink);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.footer-heading {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+.footer-desc {
+  font-size: 15px;
+  color: var(--color-ink-muted);
+  margin-top: 8px;
+  max-width: 500px;
+}
+
+.contact-details-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  min-width: 100px;
+}
+
+.contact-val {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.contact-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-riso-blue);
+  text-decoration: underline;
+}
+
+/* The Official Rubber Stamp */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rubber-stamp {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3.5px dashed var(--color-riso-red);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-6deg);
+  box-shadow: 0 0 0 2px var(--color-paper-sheet);
+}
+
+.stamp-outer-ring {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-riso-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-inner-ring {
+  text-align: center;
+  color: var(--color-riso-red);
+}
+
+.stamp-text-arc {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stamp-center-bold {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  margin: 4px 0;
+}
+
+.stamp-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.stamp-caption {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-ink-muted);
+  margin-top: 14px;
+}
+
+.copyright-bar {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.back-to-top {
+  color: var(--color-ink);
   text-decoration: underline;
 }
 
 /* ==========================================================================
-   9. VIP TICKET DISPENSER MODAL
+   9. RESPONSIVE BREAKPOINTS (MOBILE FIRST CLEAN STACK)
    ========================================================================== */
 
-.ticket-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.ticket-modal-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.ticket-sheet {
-  width: 90%;
-  max-width: 440px;
-  background: var(--color-yellow);
-  padding: 32px;
-  position: relative;
-  transform: translateY(12px) rotate(-1deg);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ticket-modal-overlay.active .ticket-sheet {
-  transform: translateY(0) rotate(0deg);
-}
-
-.close-ticket-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
-  background: var(--pure-white);
-  border: var(--border-medium);
-  box-shadow: 2px 2px 0px #000;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.ticket-header-row {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.ticket-name {
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.ticket-desc {
-  font-size: 13px;
-  font-weight: 600;
-  margin-top: 4px;
-}
-
-.ticket-table {
-  margin: 20px 0;
-  background: var(--pure-white);
-  border: var(--border-medium);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-.tkt-row {
-  display: flex;
-  justify-content: space-between;
-}
-
-.ticket-perforated {
-  margin: 16px 0;
-}
-
-.perf-line {
-  border-bottom: 2px dashed #000;
-}
-
-.ticket-barcode {
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  letter-spacing: 4px;
-}
-
-/* ==========================================================================
-   10. RESPONSIVE BREAKPOINTS
-   ========================================================================== */
-
-@media (max-width: 990px) {
-  .bento-grid {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 900px) {
+  .events-cork-layout {
+    grid-template-columns: 1fr;
   }
-  .tile-hero {
-    grid-column: span 2;
+  .team-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .tile-arenas-banner {
-    grid-column: span 2;
-  }
-  .council-cards-grid, .arenas-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .schedule-grid, .polaroid-row {
+  .idea-box-board, .footer-paper {
     grid-template-columns: 1fr;
   }
 }
@@ -976,24 +990,24 @@ body {
 @media (max-width: 680px) {
   .header-inner {
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     align-items: stretch;
   }
-  .tabs-nav {
-    overflow-x: auto;
-    padding-bottom: 4px;
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 12px;
   }
-  .bento-grid {
+  .hero-heading {
+    font-size: 32px;
+  }
+  .team-cards-grid {
     grid-template-columns: 1fr;
   }
-  .tile-hero, .tile-arenas-banner {
-    grid-column: span 1;
+  .official-notice-paper, .clubs-paper-board, .footer-paper {
+    padding: 24px 20px;
   }
-  .council-cards-grid, .arenas-grid {
-    grid-template-columns: 1fr;
-  }
-  .recruitment-strip {
-    flex-direction: column;
-    align-items: stretch;
+  /* Straighten cards slightly on mobile to prevent overflow */
+  .tilt-left, .tilt-right, .tilt-poster {
+    transform: none !important;
   }
 }
